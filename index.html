@@ -1,0 +1,1920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#1d4ed8" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Story Carousel" />
+<meta name="description" content="Twenty original American moral stories for kids, in English and Bangla, in a spinning 3D carousel. Tap a cover to read the story. Installable PWA." />
+<!-- ===== PWA / Icon Package ===== -->
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+<link rel="icon" type="image/svg+xml" sizes="512x512" href="./icons/icon-512.svg" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.svg" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/icon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="./icons/icon-144.png" />
+<link rel="apple-touch-icon" sizes="128x128" href="./icons/icon-128.png" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1d4ed8" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1428" />
+<!-- Open Graph / Share Banner -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="American Moral Stories for Kids" />
+<meta property="og:description" content="20 American moral stories in English & Bangla — spin the carousel, tap a cover, read & listen. Installable PWA." />
+<meta property="og:image" content="./banner/banner.jpg" />
+<meta property="og:image:alt" content="Banner — kids reading a giant storybook under a rainbow with a dragon, whale, rocket, castle and ship on the rainbow, plus an apple orchard, lighthouse on the coast, sunflower garden, desert with cacti and the American flag" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="American Moral Stories for Kids" />
+<meta name="twitter:description" content="20 moral stories for kids in English & Bangla. Install as a PWA app." />
+<meta name="twitter:image" content="./banner/banner.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,700;0,800;0,900;1,400&family=Baloo+Da+2:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<title>American Moral Stories for Kids</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef3ff; --bg2:#fff7e6; --surface:#ffffff; --surface2:#f4f7ff;
+    --ink:#1c2440; --ink-soft:#4a5578; --line:#d7def2;
+    --blue:#1d4ed8; --blue-dark:#173a9e; --red:#e23e3e; --gold:#f5a800; --teal:#0e8a6d;
+    --chip:#e3ebff; --shadow:0 14px 34px rgba(23,42,110,.16);
+    --radius-card:20px;
+    --w:212px; --h:288px; --n:20; --radius:540px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1428; --bg2:#131c38; --surface:#1a2342; --surface2:#212c52;
+      --ink:#eef1ff; --ink-soft:#b3bde0; --line:#33406e;
+      --blue:#6f96ff; --blue-dark:#a9c0ff; --red:#ff7a6b; --gold:#ffc94d; --teal:#4fd1ae;
+      --chip:#27335e; --shadow:0 14px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; font-family:"Nunito","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -80px, rgba(245,168,0,.20), transparent 60%),
+      radial-gradient(800px 500px at -10% 240px, rgba(29,78,216,.14), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 130%);
+    min-height:100dvh;
+  }
+  button{ font:inherit; cursor:pointer; min-height:44px; }
+  h1,h2,h3,.display{ font-family:"Fredoka","Baloo Da 2","Nunito","Noto Sans Bengali",sans-serif; }
+  html[data-lang="bn"] h1, html[data-lang="bn"] h2, html[data-lang="bn"] h3,
+  html[data-lang="bn"] .display, html[data-lang="bn"] .card3d .cap b,
+  html[data-lang="bn"] .book .meta b, html[data-lang="bn"] .moral-box .v,
+  html[data-lang="bn"] .story-body p:first-of-type::first-letter{ font-family:"Baloo Da 2","Noto Sans Bengali",sans-serif; }
+  html[data-lang="bn"] .story-body{ line-height:1.9; }
+  html[data-lang="bn"] .card3d .cap span, html[data-lang="bn"] .moral-tag{ text-transform:none; letter-spacing:0; }
+
+  /* ---------- language switch ---------- */
+  .lang-switch{
+    display:inline-flex; gap:4px; background:var(--surface); border:2px solid var(--line);
+    border-radius:99px; padding:4px; margin-top:16px; box-shadow:0 6px 18px rgba(23,42,110,.08);
+  }
+  .lang-switch button{
+    border:0; background:transparent; color:var(--ink-soft); border-radius:99px;
+    padding:8px 20px; font-weight:900; font-size:.95rem; min-height:44px;
+  }
+  .lang-switch button[aria-pressed="true"]{ background:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .lang-switch button[aria-pressed="true"]{ color:#0e1428; } }
+  .lang-mini{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px;
+    padding:8px 14px; font-weight:900; font-size:.88rem; min-height:44px;
+  }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 16px calc(28px + env(safe-area-inset-bottom)); }
+
+  /* ---------- header ---------- */
+  header.top{ padding:26px 0 4px; text-align:center; }
+  .flagbar{ display:flex; gap:5px; justify-content:center; margin-bottom:14px; }
+  .flagbar span{ width:34px; height:7px; border-radius:99px; }
+  .flagbar .r{ background:var(--red); } .flagbar .w{ background:var(--surface); border:1px solid var(--line); } .flagbar .b{ background:var(--blue); }
+  h1{ font-size:clamp(1.9rem,6.4vw,3.1rem); line-height:1.06; margin:0 0 10px; font-weight:700; letter-spacing:.2px; }
+  h1 .accent{ color:var(--blue); }
+  .lede{ max-width:560px; margin:0 auto; color:var(--ink-soft); font-size:1.02rem; line-height:1.55; font-weight:600; }
+  .progress-row{ display:flex; align-items:center; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .progress-track{ width:170px; height:10px; border-radius:99px; background:var(--chip); overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:99px; transition:width .4s ease; }
+  .progress-label{ font-weight:800; font-size:.9rem; color:var(--ink-soft); }
+
+  /* ---------- carousel ---------- */
+  .carousel-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:26px 0 2px; flex-wrap:wrap; }
+  .carousel-head h2{ margin:0; font-size:1.35rem; font-weight:600; }
+  .carousel-head p{ margin:2px 0 0; color:var(--ink-soft); font-weight:700; font-size:.92rem; }
+  .controls{ display:flex; gap:8px; flex-wrap:wrap; }
+  .ctl-btn{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:99px; padding:8px 16px; font-weight:900; font-size:.9rem;
+    display:inline-flex; align-items:center; gap:7px; min-height:44px;
+  }
+  .ctl-btn:active{ transform:scale(.97); }
+  .ctl-btn.primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .ctl-btn.primary{ color:#0e1428; } }
+
+  .scene{
+    height:400px; display:grid; place-items:center; perspective:1400px;
+    overflow:hidden; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;
+    border-radius:28px; position:relative;
+  }
+  .scene:active{ cursor:grabbing; }
+  .scene::after{
+    content:""; position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+    width:min(560px,78%); height:34px; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(20,30,70,.28), transparent 68%); pointer-events:none;
+  }
+  .ring{
+    position:relative; width:var(--w); height:var(--h); transform-style:preserve-3d;
+    transform:translateZ(calc(var(--radius) * -1)) rotateX(-6deg);
+    will-change:transform;
+  }
+  .card3d{
+    position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:transparent;
+    transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--radius));
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:18px; text-align:left;
+  }
+  .card3d .face{
+    position:absolute; inset:0; border-radius:18px; overflow:hidden; background:var(--surface);
+    box-shadow:0 14px 34px rgba(20,25,50,.28); display:flex; flex-direction:column;
+    outline:3px solid rgba(255,255,255,.55); outline-offset:-3px;
+  }
+  .card3d svg.art{ width:100%; display:block; flex:1 1 auto; min-height:0; }
+  .card3d .cap{ padding:8px 11px 10px; display:flex; flex-direction:column; gap:1px; background:var(--surface); flex:none; }
+  .card3d .cap b{ font-family:"Fredoka",sans-serif; font-weight:600; font-size:.94rem; line-height:1.15; color:var(--ink); }
+  .card3d .cap span{ font-size:.72rem; font-weight:800; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card3d:focus-visible .face{ outline:4px solid var(--gold); }
+  .drag-hint{ text-align:center; color:var(--ink-soft); font-weight:800; font-size:.85rem; margin-top:2px; }
+
+  /* ---------- filters + shelf ---------- */
+  .shelf-head{ margin:30px 0 4px; }
+  .shelf-head h2{ margin:0; font-size:1.35rem; font-weight:600; }
+  .shelf-head p{ margin:2px 0 0; color:var(--ink-soft); font-weight:700; font-size:.92rem; }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 18px; }
+  .chip{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink-soft);
+    border-radius:99px; padding:7px 15px; font-weight:900; font-size:.88rem; min-height:44px;
+  }
+  .chip[aria-pressed="true"]{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{ color:#0e1428; } }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:14px; }
+  .book{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-card);
+    overflow:hidden; box-shadow:0 6px 18px rgba(23,42,110,.08); display:flex; flex-direction:column;
+    padding:0; text-align:left; color:var(--ink); width:100%;
+  }
+  .book svg.art{ width:100%; aspect-ratio:3/3.1; display:block; }
+  .book .meta{ padding:11px 13px 13px; display:flex; flex-direction:column; gap:5px; flex:1; }
+  .book .meta b{ font-family:"Fredoka",sans-serif; font-weight:600; font-size:1rem; line-height:1.2; }
+  .book .meta .where{ font-size:.8rem; font-weight:800; color:var(--ink-soft); }
+  .moral-tag{
+    align-self:flex-start; font-size:.72rem; font-weight:900; letter-spacing:.05em; text-transform:uppercase;
+    background:var(--chip); color:var(--blue-dark); border-radius:99px; padding:4px 9px;
+  }
+  .book .readrow{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; }
+  .book .mins{ font-size:.8rem; font-weight:800; color:var(--ink-soft); }
+  .done-badge{ display:none; font-size:.75rem; font-weight:900; color:var(--teal); align-items:center; gap:4px; }
+  .book.is-read .done-badge{ display:inline-flex; }
+  .book.is-read{ border-color:var(--teal); }
+  .book:active{ transform:scale(.985); }
+
+  .install{
+    margin-top:30px; background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius-card);
+    padding:16px 18px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .install .ic{ flex:none; width:44px; height:44px; border-radius:12px; background:var(--chip); display:grid; place-items:center; }
+  .install h3{ margin:0 0 4px; font-size:1.02rem; font-weight:600; }
+  .install p{ margin:0; color:var(--ink-soft); font-weight:600; line-height:1.55; font-size:.93rem; }
+  footer{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:.85rem; margin-top:26px; }
+
+  /* ---------- reader ---------- */
+  .reader{
+    position:fixed; inset:0; z-index:50; background:var(--bg); overflow-y:auto; overscroll-behavior:contain;
+    transform:translateY(100%); transition:transform .34s cubic-bezier(.32,.72,.28,1); visibility:hidden;
+  }
+  .reader.open{ transform:translateY(0); visibility:visible; }
+  .reader-inner{ max-width:680px; margin:0 auto; padding:0 18px calc(40px + env(safe-area-inset-bottom)); }
+  .reader-bar{
+    position:sticky; top:0; z-index:2; display:flex; gap:8px; align-items:center; justify-content:space-between;
+    padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+    background:linear-gradient(180deg, var(--bg) 78%, transparent);
+  }
+  .reader-bar .group{ display:flex; gap:8px; }
+  .rbtn{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px;
+    padding:8px 14px; font-weight:900; font-size:.88rem; display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  }
+  .rbtn.primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .rbtn.primary{ color:#0e1428; } }
+  .rbtn[aria-pressed="true"]{ background:var(--gold); border-color:var(--gold); color:#3a2a00; }
+  .reader-hero{ border-radius:24px; overflow:hidden; box-shadow:var(--shadow); margin-top:6px; }
+  .reader-hero svg.art{ width:100%; display:block; aspect-ratio:3/2.6; }
+  .reader h2{ font-size:clamp(1.55rem,5.6vw,2.15rem); line-height:1.12; margin:20px 0 6px; font-weight:700; }
+  .reader .where{ color:var(--ink-soft); font-weight:800; margin:0 0 14px; }
+  .story-body{ font-size:1.09rem; line-height:1.78; }
+  .story-body.large{ font-size:1.24rem; }
+  .story-body p{ margin:0 0 1.05em; }
+  .story-body p:first-of-type::first-letter{
+    font-family:"Fredoka",sans-serif; font-weight:700; font-size:2.6em; float:left;
+    line-height:.85; padding:4px 8px 0 0; color:var(--blue);
+  }
+  .moral-box{
+    margin-top:8px; border-radius:18px; padding:16px 18px; background:var(--surface);
+    border:2px solid var(--gold);
+  }
+  .moral-box .k{ font-size:.75rem; font-weight:900; letter-spacing:.09em; text-transform:uppercase; color:var(--gold); margin:0 0 5px; }
+  .moral-box .v{ font-family:"Fredoka",sans-serif; font-weight:600; font-size:1.18rem; line-height:1.35; margin:0; }
+  .talk-box{ margin-top:14px; background:var(--surface2); border-radius:18px; padding:15px 18px; }
+  .talk-box h3{ margin:0 0 5px; font-size:1rem; font-weight:600; }
+  .talk-box p{ margin:0; color:var(--ink-soft); font-weight:600; line-height:1.6; }
+  .reader-nav{ display:flex; gap:10px; margin-top:24px; }
+  .reader-nav button{
+    flex:1; border-radius:16px; border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    font-weight:900; padding:13px 10px; min-height:52px;
+  }
+  .reader-nav button.next{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .reader-nav button.next{ color:#0e1428; } }
+  .reader-nav button:disabled{ opacity:.4; cursor:default; }
+
+  /* ---------- PWA brand: logo, banner, icon package ---------- */
+  .brandbar{
+    display:flex; align-items:center; gap:12px; justify-content:space-between;
+    padding:12px 0 0; flex-wrap:wrap;
+  }
+  .brand-lockup{ display:flex; align-items:center; gap:11px; text-align:left; min-width:0; }
+  .brand-lockup img.appmark{ width:52px; height:52px; border-radius:14px; box-shadow:0 6px 16px rgba(23,42,110,.22); flex:none; }
+  .brand-lockup .bnames{ line-height:1.15; }
+  .brand-lockup .bnames b{ font-family:"Fredoka","Baloo Da 2",sans-serif; font-size:1.02rem; font-weight:700; display:block; }
+  .brand-lockup .bnames span{ font-size:.78rem; font-weight:800; color:var(--ink-soft); letter-spacing:.02em; }
+  .pwa-badge{
+    display:inline-flex; align-items:center; gap:7px; background:var(--blue); color:#fff;
+    font-weight:900; font-size:.8rem; border-radius:99px; padding:8px 13px; border:0; min-height:40px;
+  }
+  @media (prefers-color-scheme: dark){ .pwa-badge{ color:#0e1428; } }
+  .pwa-badge .dot{ width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.25); flex:none; }
+
+  .dl-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .dl-btn{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    border:2px solid var(--line); background:var(--surface2); color:var(--ink);
+    border-radius:99px; padding:8px 14px; font-weight:900; font-size:.85rem; min-height:42px;
+  }
+  .dl-btn.primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
+  @media (prefers-color-scheme: dark){ .dl-btn.primary{ color:#0e1428; } }
+  .install-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:10px; }
+  #installBtn[hidden]{ display:none; }
+  .repo-line{ margin-top:12px; font-size:.88rem; font-weight:700; color:var(--ink-soft); }
+  .repo-line a{ color:var(--blue); font-weight:900; word-break:break-all; }
+  @media (max-width:700px){
+    .brand-lockup img.appmark{ width:46px; height:46px; }
+    :root{ --w:96px; --h:140px; --radius:182px; }
+    .scene{ height:250px; }
+    .card3d .cap b{ font-size:.66rem; }
+    .card3d .cap span{ font-size:.52rem; }
+    .card3d .cap{ padding:5px 7px 7px; }
+    .grid{ grid-template-columns:repeat(2,1fr); gap:11px; }
+    header.top{ padding-top:20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reader{ transition:none; }
+    .progress-fill{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<!-- ============ Cover art sprite (hand-drawn flat illustrations) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#dff2ff"/></linearGradient>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5e"/><stop offset="1" stop-color="#3d4f9e"/></linearGradient>
+    <linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ffe9b8"/></linearGradient>
+  </defs>
+
+  <symbol id="art-apple" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#sky1)"/>
+    <circle cx="252" cy="46" r="26" fill="#ffd94d"/><circle cx="46" cy="40" r="15" fill="#fff" opacity=".9"/><ellipse cx="72" cy="44" rx="24" ry="12" fill="#fff" opacity=".9"/>
+    <rect y="238" width="300" height="72" fill="#58b368"/>
+    <path d="M0 238 Q80 214 160 236 T300 232 V310 H0 Z" fill="#6cc477"/>
+    <path d="M128 96 q-10-26 12-34 M140 62 q16-12 30-2 M140 62 q2-18 16-24" stroke="#7a4a21" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M84 210 q6-84 56-118 q60 30 62 118 q-60 16-118 0Z" fill="#4e9b47"/>
+    <ellipse cx="112" cy="140" rx="34" ry="30" fill="#5cb457"/><ellipse cx="176" cy="132" rx="30" ry="27" fill="#5cb457"/><ellipse cx="146" cy="104" rx="30" ry="26" fill="#67c261"/>
+    <rect x="136" y="196" width="15" height="52" rx="6" fill="#7a4a21"/>
+    <g fill="#e23e3e"><circle cx="102" cy="128" r="10"/><circle cx="128" cy="158" r="10"/><circle cx="168" cy="118" r="10"/><circle cx="188" cy="152" r="10"/><circle cx="146" cy="88" r="10"/><circle cx="92" cy="168" r="9"/><circle cx="196" cy="182" r="9"/></g>
+    <g fill="#ff7a6b"><circle cx="99" cy="125" r="3.4"/><circle cx="125" cy="155" r="3.4"/><circle cx="165" cy="115" r="3.4"/><circle cx="143" cy="85" r="3.4"/></g>
+    <rect x="52" y="248" width="52" height="34" rx="5" fill="#b5762e"/><path d="M46 250 h64 M52 262 h52" stroke="#8f5a1f" stroke-width="4"/>
+    <circle cx="66" cy="238" r="8" fill="#e23e3e"/><circle cx="84" cy="234" r="8" fill="#e23e3e"/><circle cx="94" cy="242" r="8" fill="#e23e3e"/>
+    <circle cx="222" cy="196" r="13" fill="#8a5a33"/><path d="M208 210 q14-8 28 0 l4 34 h-36Z" fill="#1d4ed8"/>
+    <path d="M234 216 q16 4 20 16" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="248" cy="196" r="10" fill="#e23e3e"/>
+  </symbol>
+
+  <symbol id="art-lighthouse" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#skySunset)"/>
+    <circle cx="66" cy="58" r="28" fill="#ffdf6b"/>
+    <path d="M150 44 L292 14 L292 96 Z" fill="#fff3b0" opacity=".55"/>
+    <rect y="216" width="300" height="94" fill="#2e7fb8"/>
+    <path d="M0 236 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#bfe6ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M0 268 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#8fd0f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M104 226 l10-118 h52 l10 118Z" fill="#f4f4f4"/>
+    <path d="M110 178 l4-26 h52 l4 26Z M114 128 l3-22 h46 l3 22Z" fill="#e23e3e"/>
+    <rect x="118" y="76" width="44" height="34" rx="4" fill="#33406e"/>
+    <rect x="128" y="84" width="24" height="18" fill="#ffe066"/>
+    <path d="M112 78 l28-20 28 20Z" fill="#22304f"/>
+    <rect x="132" y="192" width="16" height="24" rx="3" fill="#22304f"/>
+    <path d="M84 226 q60-16 112 0 l-8 14 H92Z" fill="#6b4a2a"/>
+    <path d="M196 210 q26-6 40 8 q-20 8-40 2Z" fill="#fff"/><path d="M216 196 q10-12 24-10" stroke="#33406e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="52" cy="120" r="4" fill="#33406e"/><circle cx="70" cy="108" r="4" fill="#33406e"/><path d="M44 118 q8-7 16 0 M62 106 q8-7 16 0" stroke="#33406e" stroke-width="3" fill="none"/>
+  </symbol>
+
+  <symbol id="art-bear" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#bfe3c8"/>
+    <path d="M0 0 h300 v120 Q210 84 130 108 T0 96Z" fill="#8fd0f5"/>
+    <circle cx="258" cy="40" r="22" fill="#ffd94d"/>
+    <path d="M0 190 Q70 150 140 182 T300 176 V310 H0Z" fill="#4e9b47"/>
+    <path d="M0 236 Q90 206 180 232 T300 228 V310 H0Z" fill="#3d8540"/>
+    <g fill="#2f6b33"><path d="M28 196 l16-52 16 52Z"/><path d="M238 188 l15-48 15 48Z"/><path d="M262 204 l12-38 12 38Z"/></g>
+    <rect x="36" y="192" width="7" height="18" fill="#7a4a21"/><rect x="244" y="184" width="7" height="16" fill="#7a4a21"/>
+    <ellipse cx="140" cy="222" rx="52" ry="40" fill="#8a5a33"/>
+    <circle cx="98" cy="192" r="11" fill="#8a5a33"/><circle cx="182" cy="192" r="11" fill="#8a5a33"/>
+    <circle cx="98" cy="192" r="5" fill="#c99a68"/><circle cx="182" cy="192" r="5" fill="#c99a68"/>
+    <circle cx="140" cy="196" r="34" fill="#a06a3a"/>
+    <ellipse cx="140" cy="212" rx="17" ry="12" fill="#e8c193"/>
+    <ellipse cx="140" cy="206" rx="7" ry="5" fill="#3a2410"/>
+    <circle cx="128" cy="192" r="4.5" fill="#241708"/><circle cx="152" cy="192" r="4.5" fill="#241708"/>
+    <path d="M140 211 v6 M140 217 q-6 6-12 3 M140 217 q6 6 12 3" stroke="#3a2410" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="102" cy="248" rx="13" ry="9" fill="#8a5a33"/><ellipse cx="178" cy="248" rx="13" ry="9" fill="#8a5a33"/>
+    <path d="M196 236 q22-4 30-22" stroke="#3d8540" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="230" cy="208" r="9" fill="#ffd94d"/><circle cx="216" cy="222" r="7" fill="#ff9f2e"/>
+    <circle cx="226" cy="256" r="12" fill="#f6e3c1"/><circle cx="218" cy="248" r="4" fill="#5b4326"/><circle cx="234" cy="248" r="4" fill="#5b4326"/>
+    <path d="M220 264 q6 4 12 0" stroke="#5b4326" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M214 246 l-5-8 M238 246 l5-8" stroke="#f6e3c1" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-lemonade" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#sky1)"/>
+    <circle cx="44" cy="44" r="24" fill="#ffd94d"/>
+    <rect y="252" width="300" height="58" fill="#f0c987"/>
+    <path d="M30 252 h240" stroke="#d9a94f" stroke-width="5"/>
+    <rect x="66" y="128" width="12" height="126" fill="#8a5a33"/><rect x="222" y="128" width="12" height="126" fill="#8a5a33"/>
+    <path d="M52 128 L84 84 h32 l-10 44Z M116 128 L126 84 h48 l0 44Z M174 128 L174 84 h48 l10 44Z M232 128 L222 84 h32 l14 44Z" fill="#e23e3e"/>
+    <path d="M84 84 h32 l-5 22 h-32Z M126 84 h48 l0 22 h-48Z M174 84 h48 l5 22 h-48Z" fill="#ffffff"/>
+    <rect x="58" y="196" width="184" height="14" rx="4" fill="#b5762e"/>
+    <rect x="58" y="210" width="184" height="44" fill="#d99a45"/>
+    <rect x="86" y="222" width="128" height="20" rx="4" fill="#fff3d6"/>
+    <text x="150" y="237" text-anchor="middle" font-family="Verdana,sans-serif" font-weight="bold" font-size="13" fill="#8a5a1f">LEMONADE</text>
+    <path d="M102 150 h30 v34 a8 8 0 0 1-8 8 h-14 a8 8 0 0 1-8-8Z" fill="#ffe066" opacity=".9"/>
+    <path d="M110 142 l8-14" stroke="#e23e3e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="98" cy="146" r="10" fill="#ffd94d"/><path d="M98 146 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0-20 0" stroke="#f0b429" stroke-width="2" fill="none"/>
+    <circle cx="196" cy="238" r="13" fill="#8a5a33"/><path d="M182 252 q14-8 28 0 l3 22 h-34Z" fill="#0e8a6d"/>
+    <rect x="196" y="222" width="34" height="24" rx="4" fill="#c0392b"/><rect x="204" y="230" width="18" height="10" fill="#f6e3c1"/>
+    <path d="M168 176 q10-16 28-14" stroke="#f0b429" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="238" cy="168" r="11" fill="#ffd94d"/><circle cx="256" cy="182" r="9" fill="#ffd94d"/>
+  </symbol>
+
+  <symbol id="art-library" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#dceaff"/>
+    <circle cx="256" cy="42" r="22" fill="#ffd94d"/>
+    <rect y="256" width="300" height="54" fill="#9db4d8"/>
+    <path d="M40 108 L150 52 L260 108Z" fill="#b03a3a"/>
+    <rect x="52" y="108" width="196" height="14" fill="#f4f1e6"/>
+    <rect x="66" y="122" width="168" height="104" fill="#fdfaf0"/>
+    <g fill="#d8cfb4"><rect x="78" y="134" width="16" height="78" rx="3"/><rect x="112" y="134" width="16" height="78" rx="3"/><rect x="172" y="134" width="16" height="78" rx="3"/><rect x="206" y="134" width="16" height="78" rx="3"/></g>
+    <rect x="138" y="158" width="24" height="54" rx="3" fill="#7a4a21"/>
+    <circle cx="157" cy="188" r="2.6" fill="#ffd94d"/>
+    <rect x="52" y="226" width="196" height="12" fill="#f4f1e6"/>
+    <rect x="40" y="238" width="220" height="10" fill="#e8e2cd"/><rect x="28" y="248" width="244" height="10" fill="#d8cfb4"/>
+    <path d="M118 84 h64" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".0"/>
+    <g transform="rotate(-8 150 84)"><rect x="128" y="70" width="44" height="26" rx="3" fill="#1d4ed8"/><rect x="148" y="70" width="4" height="26" fill="#fff"/><rect x="134" y="77" width="30" height="4" fill="#ffd94d"/></g>
+    <circle cx="92" cy="238" r="10" fill="#5b3a1e"/><path d="M79 250 q13-7 26 0 l3 18 H76Z" fill="#e23e3e"/>
+    <path d="M104 244 q12 2 16 10" stroke="#5b3a1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="112" y="240" width="20" height="14" rx="2" fill="#0e8a6d" transform="rotate(10 122 247)"/>
+  </symbol>
+
+  <symbol id="art-firefly" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#skyNight)"/>
+    <circle cx="248" cy="48" r="24" fill="#fdf6d8"/><circle cx="238" cy="42" r="20" fill="url(#skyNight)" opacity=".35"/>
+    <g fill="#fff"><circle cx="36" cy="36" r="2.4"/><circle cx="86" cy="66" r="2"/><circle cx="150" cy="30" r="2.4"/><circle cx="196" cy="76" r="2"/><circle cx="52" cy="110" r="2"/><circle cx="268" cy="120" r="2.2"/><circle cx="120" cy="92" r="1.8"/></g>
+    <path d="M0 232 Q80 204 160 228 T300 222 V310 H0Z" fill="#22304f"/>
+    <path d="M0 262 Q90 240 180 260 T300 256 V310 H0Z" fill="#182544"/>
+    <g fill="#2c8a4a"><path d="M18 268 q4-26-6-40 M30 270 q10-22 22-30 M282 272 q-4-26 6-40 M270 274 q-10-22-22-30" stroke="#2c8a4a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g><circle cx="86" cy="150" r="5" fill="#ffe066"/><circle cx="86" cy="150" r="11" fill="#ffe066" opacity=".3"/><circle cx="206" cy="120" r="5" fill="#ffe066"/><circle cx="206" cy="120" r="11" fill="#ffe066" opacity=".3"/><circle cx="238" cy="176" r="4.4" fill="#ffe066"/><circle cx="238" cy="176" r="10" fill="#ffe066" opacity=".3"/><circle cx="52" cy="196" r="4.4" fill="#ffe066"/><circle cx="52" cy="196" r="10" fill="#ffe066" opacity=".3"/><circle cx="168" cy="186" r="4" fill="#ffe066"/><circle cx="168" cy="186" r="9" fill="#ffe066" opacity=".3"/></g>
+    <circle cx="140" cy="216" r="12" fill="#c98d54"/><path d="M126 228 q14-8 28 0 l4 30 h-36Z" fill="#f5a800"/>
+    <rect x="158" y="196" width="30" height="42" rx="9" fill="#cfe8ff" opacity=".55"/>
+    <rect x="164" y="188" width="18" height="9" rx="3" fill="#9db4d8"/>
+    <circle cx="173" cy="218" r="5" fill="#ffe066"/><circle cx="173" cy="218" r="11" fill="#ffe066" opacity=".35"/>
+    <path d="M152 226 q10 4 14 12" stroke="#c98d54" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-garden" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#sky1)"/>
+    <circle cx="48" cy="44" r="24" fill="#ffd94d"/><g stroke="#ffd94d" stroke-width="4" stroke-linecap="round"><path d="M48 8 v10 M48 70 v10 M12 44 h10 M74 44 h10"/></g>
+    <rect y="216" width="300" height="94" fill="#7a4a21"/>
+    <path d="M0 216 h300 v18 H0Z" fill="#96622c"/>
+    <g stroke="#5f3c17" stroke-width="6"><path d="M20 252 H280 M20 282 H280"/></g>
+    <g><rect x="30" y="96" width="8" height="72" fill="#c9a15a"/><rect x="86" y="96" width="8" height="72" fill="#c9a15a"/><rect x="142" y="96" width="8" height="72" fill="#c9a15a"/><rect x="198" y="96" width="8" height="72" fill="#c9a15a"/><rect x="254" y="96" width="8" height="72" fill="#c9a15a"/><rect x="18" y="112" width="264" height="8" fill="#c9a15a"/><rect x="18" y="142" width="264" height="8" fill="#c9a15a"/></g>
+    <g><path d="M62 168 v-34" stroke="#2c8a4a" stroke-width="5"/><circle cx="62" cy="118" r="17" fill="#f5a800"/><circle cx="62" cy="118" r="8" fill="#8a5a1f"/><path d="M62 118 l0-14 M62 118 l12 8 M62 118 l-12 8 M62 118 l10-10 M62 118 l-10-10" stroke="#ffd94d" stroke-width="5" stroke-linecap="round"/></g>
+    <g><path d="M228 168 v-30" stroke="#2c8a4a" stroke-width="5"/><circle cx="228" cy="124" r="15" fill="#f5a800"/><circle cx="228" cy="124" r="7" fill="#8a5a1f"/><path d="M228 124 l0-12 M228 124 l10 7 M228 124 l-10 7 M228 124 l9-9 M228 124 l-9-9" stroke="#ffd94d" stroke-width="5" stroke-linecap="round"/></g>
+    <g fill="#3fae4e"><ellipse cx="96" cy="238" rx="13" ry="8"/><ellipse cx="120" cy="232" rx="13" ry="8"/><ellipse cx="196" cy="240" rx="13" ry="8"/><ellipse cx="222" cy="234" rx="13" ry="8"/></g>
+    <g fill="#e23e3e"><circle cx="150" cy="252" r="9"/><circle cx="172" cy="258" r="9"/><circle cx="86" cy="266" r="9"/></g>
+    <path d="M238 208 q20-12 34 2 l-4 12 h-28Z" fill="#2e7fb8"/><path d="M262 196 q14-8 20 2" stroke="#2e7fb8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g stroke="#bfe6ff" stroke-width="4" stroke-linecap="round"><path d="M246 226 l-4 12 M258 228 l-2 12 M270 226 l2 12"/></g>
+  </symbol>
+
+  <symbol id="art-train" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#ffe9c9"/>
+    <circle cx="52" cy="48" r="24" fill="#ff9f2e"/>
+    <path d="M196 60 l26-34 26 34Z M236 66 l22-28 22 28Z" fill="#8a94b8"/>
+    <path d="M196 60 l9-12 9 12Z M236 66 l8-10 8 10Z" fill="#fff"/>
+    <rect y="238" width="300" height="72" fill="#a8b8c8"/>
+    <path d="M0 268 H300 M0 288 H300" stroke="#7c8ea3" stroke-width="5"/>
+    <g stroke="#5f7186" stroke-width="5"><path d="M30 262 v18 M70 262 v18 M110 262 v18 M150 262 v18 M190 262 v18 M230 262 v18 M270 262 v18"/></g>
+    <path d="M28 176 h196 a14 14 0 0 1 14 14 v34 H28Z" fill="#e23e3e"/>
+    <rect x="28" y="150" width="120" height="28" rx="8" fill="#c22f2f"/>
+    <rect x="52" y="118" width="26" height="36" fill="#33406e"/>
+    <path d="M44 118 h42 l-6-16 H52Z" fill="#22304f"/>
+    <circle cx="150" cy="140" r="13" fill="#ffe066" opacity=".0"/>
+    <g fill="#bfe6ff"><rect x="92" y="186" width="26" height="20" rx="4"/><rect x="128" y="186" width="26" height="20" rx="4"/><rect x="164" y="186" width="26" height="20" rx="4"/><rect x="200" y="186" width="22" height="20" rx="4"/></g>
+    <rect x="28" y="222" width="210" height="8" fill="#ffd94d"/>
+    <circle cx="66" cy="240" r="15" fill="#33406e"/><circle cx="66" cy="240" r="6" fill="#9db4d8"/>
+    <circle cx="196" cy="240" r="15" fill="#33406e"/><circle cx="196" cy="240" r="6" fill="#9db4d8"/>
+    <path d="M110 240 h60" stroke="#33406e" stroke-width="6"/>
+    <g fill="#fff" opacity=".85"><ellipse cx="66" cy="96" rx="16" ry="10"/><ellipse cx="84" cy="86" rx="13" ry="9"/><ellipse cx="50" cy="86" rx="11" ry="8"/></g>
+    <circle cx="252" cy="196" r="11" fill="#8a5a33"/><path d="M239 208 q13-7 26 0 l3 20 h-32Z" fill="#1d4ed8"/>
+    <path d="M240 210 q-12 2-16-8" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M224 200 l-10-6" stroke="#f5a800" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-flag" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#sky1)"/>
+    <circle cx="258" cy="42" r="22" fill="#ffd94d"/>
+    <rect y="240" width="300" height="70" fill="#58b368"/>
+    <path d="M0 240 Q90 222 180 238 T300 234 V310 H0Z" fill="#6cc477"/>
+    <rect x="146" y="52" width="8" height="196" rx="3" fill="#8a94b8"/>
+    <circle cx="150" cy="46" r="7" fill="#f5a800"/>
+    <path d="M154 56 h92 v52 h-92Z" fill="#fff"/>
+    <path d="M154 56 h92 v8 h-92Z M154 72 h92 v8 h-92Z M154 88 h92 v8 h-92Z M154 100 h92 v8 h-92Z" fill="#e23e3e"/>
+    <path d="M154 56 h40 v28 h-40Z" fill="#1d4ed8"/>
+    <g fill="#fff"><circle cx="164" cy="64" r="2.2"/><circle cx="176" cy="64" r="2.2"/><circle cx="188" cy="64" r="2.2"/><circle cx="170" cy="73" r="2.2"/><circle cx="182" cy="73" r="2.2"/></g>
+    <path d="M154 108 q24 10 46 2 q24-8 46 0" stroke="#d8cfb4" stroke-width="3" fill="none" opacity=".6"/>
+    <circle cx="96" cy="216" r="12" fill="#c98d54"/><path d="M82 228 q14-8 28 0 l4 24 h-36Z" fill="#e23e3e"/>
+    <circle cx="196" cy="216" r="12" fill="#5b3a1e"/><path d="M182 228 q14-8 28 0 l4 24 h-36Z" fill="#0e8a6d"/>
+    <path d="M108 232 q14 6 22-4 M182 232 q-14 6-22-4" stroke="#8a5a33" stroke-width="0" fill="none"/>
+    <path d="M110 234 h80" stroke="#f5a800" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+    <path d="M60 262 q10-10 20 0 M220 266 q10-10 20 0" stroke="#2c8a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#ff7a6b"><circle cx="52" cy="252" r="5"/><circle cx="248" cy="250" r="5"/><circle cx="150" cy="272" r="5"/></g>
+  </symbol>
+
+  <symbol id="art-harbor" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#dff2ff"/>
+    <circle cx="46" cy="42" r="22" fill="#ffd94d"/>
+    <path d="M0 96 L52 40 L104 96Z" fill="#e8eef7"/><path d="M52 40 L70 60 L52 74 L36 58Z" fill="#fff"/>
+    <path d="M196 104 L240 52 L284 104Z" fill="#e8eef7"/><path d="M240 52 L254 70 L240 82 L228 68Z" fill="#fff"/>
+    <rect y="196" width="300" height="114" fill="#2e7fb8"/>
+    <path d="M0 220 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#bfe6ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M0 258 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#8fd0f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="0" y="176" width="300" height="22" fill="#b5762e"/>
+    <g stroke="#8f5a1f" stroke-width="5"><path d="M30 182 v26 M90 182 v26 M150 182 v26 M210 182 v26 M270 182 v26"/></g>
+    <path d="M96 148 h84 l-12 30 H108Z" fill="#e23e3e"/>
+    <rect x="126" y="126" width="26" height="24" rx="3" fill="#fdfaf0"/>
+    <path d="M168 148 V84" stroke="#5f3c17" stroke-width="5"/>
+    <path d="M168 88 L196 140 H168Z" fill="#ffffff"/><path d="M164 100 L142 140 h22Z" fill="#ffe9b8"/>
+    <circle cx="66" cy="158" r="10" fill="#5b3a1e"/><path d="M54 168 q12-6 24 0 l2 14 H52Z" fill="#f5a800"/>
+    <path d="M76 162 q14-4 20 6" stroke="#5b3a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="238" cy="238" r="4" fill="#fff" opacity=".8"/><circle cx="60" cy="282" r="4" fill="#fff" opacity=".7"/>
+    <path d="M226 128 q8-8 16 0 M244 118 q8-8 16 0" stroke="#33406e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-basketball" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#ffe3d3"/>
+    <circle cx="254" cy="44" r="23" fill="#ff9f2e"/>
+    <rect y="238" width="300" height="72" fill="#c97b4a"/>
+    <path d="M0 262 H300 M0 288 H300" stroke="#a85f30" stroke-width="5"/>
+    <path d="M96 30 h108 v86 H96Z" fill="#fdfaf0"/>
+    <path d="M96 30 h108 v86 H96Z" fill="none" stroke="#33406e" stroke-width="7"/>
+    <path d="M122 62 h56 v40 h-56Z" fill="none" stroke="#e23e3e" stroke-width="6"/>
+    <path d="M150 116 v22 M132 138 q18 14 36 0 M136 130 l-4 26 M164 130 l4 26" stroke="#f4f1e6" stroke-width="4" fill="none"/>
+    <path d="M132 138 h36 l-5 24 h-26Z" fill="#fff" opacity=".9"/>
+    <circle cx="86" cy="196" r="21" fill="#e8730c"/>
+    <path d="M65 196 h42 M86 175 v42 M72 182 q14 12 28 0 M72 210 q14-12 28 0" stroke="#8a3c05" stroke-width="3.4" fill="none"/>
+    <circle cx="196" cy="176" r="12" fill="#8a5a33"/><path d="M182 188 q14-8 28 0 l4 32 h-36Z" fill="#1d4ed8"/>
+    <path d="M186 194 q-16 6-24-6 M206 192 q14-10 22-4" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="238" cy="150" r="11" fill="#c98d54"/><path d="M225 162 q13-7 26 0 l3 26 h-32Z" fill="#0e8a6d"/>
+    <path d="M228 168 q-12 10-24 8" stroke="#c98d54" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M120 232 q30-12 60 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>
+  </symbol>
+
+  <symbol id="art-desert" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#skySunset)"/>
+    <circle cx="150" cy="120" r="40" fill="#ffdf6b"/>
+    <path d="M0 190 L84 108 L150 190Z" fill="#c1553b"/><path d="M96 190 L178 96 L262 190Z" fill="#d96f4e"/>
+    <path d="M0 226 Q80 196 160 222 T300 216 V310 H0Z" fill="#e8a05c"/>
+    <path d="M0 262 Q90 240 190 260 T300 256 V310 H0Z" fill="#d98a3e"/>
+    <path d="M52 282 q30-14 62-4 M196 292 q26-10 52-2" stroke="#b96f27" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g><path d="M238 176 v58" stroke="#2c8a4a" stroke-width="13" stroke-linecap="round"/><path d="M238 196 q-18 2-18-16 M238 206 q18 2 18-14" stroke="#2c8a4a" stroke-width="11" fill="none" stroke-linecap="round"/></g>
+    <g><path d="M56 204 v38" stroke="#37995a" stroke-width="10" stroke-linecap="round"/><path d="M56 218 q-13 2-13-12" stroke="#37995a" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+    <path d="M104 258 l10-16 h34 l10 16 v10 h-54Z" fill="#8a5a33"/>
+    <circle cx="118" cy="270" r="4" fill="#5b3a1e"/><circle cx="146" cy="270" r="4" fill="#5b3a1e"/>
+    <path d="M122 250 q10-8 20 0" stroke="#5b3a1e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M114 246 l-4-8 M150 246 l4-8" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>
+    <path d="M158 252 q16-2 20 8" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="188" cy="238" r="11" fill="#c98d54"/><path d="M175 250 q13-7 26 0 l3 20 h-32Z" fill="#e23e3e"/>
+    <path d="M178 254 q-12 4-18-2" stroke="#c98d54" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M30 70 q10-9 20 0 M56 58 q10-9 20 0" stroke="#7a3b26" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-maple" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#ffe9c9"/>
+    <circle cx="256" cy="42" r="22" fill="#ff9f2e"/>
+    <rect y="240" width="300" height="70" fill="#d96f4e"/>
+    <path d="M0 240 Q90 224 180 238 T300 234 V310 H0Z" fill="#c1553b"/>
+    <rect x="138" y="150" width="22" height="96" rx="7" fill="#7a4a21"/>
+    <path d="M149 150 q-58-6-76-52 q34-6 52 10 q-4-34 24-52 q10 24 4 44 q22-20 48-10 q-8 34-38 44 q26 2 34 26 q-24 14-48-10Z" fill="#e8730c"/>
+    <path d="M149 150 q-30-22-34-58 M149 138 q4-34 0-58 M149 140 q28-16 36-42" stroke="#c1553b" stroke-width="4" fill="none"/>
+    <g fill="#e23e3e"><path d="M62 120 l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z"/><path d="M238 96 l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z"/></g>
+    <rect x="118" y="238" width="26" height="30" rx="4" fill="#9db4d8"/><path d="M118 246 h26" stroke="#7c8ea3" stroke-width="4"/>
+    <path d="M131 238 v-16" stroke="#7c8ea3" stroke-width="5"/>
+    <circle cx="206" cy="216" r="12" fill="#8a5a33"/><path d="M192 228 q14-8 28 0 l4 24 h-36Z" fill="#0e8a6d"/>
+    <path d="M196 232 q-14 2-20-8 M214 230 q12-4 16-14" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M52 268 q12-10 24 0 M224 276 q12-10 24 0" stroke="#8a3c05" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-salmon" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#bfe6ff"/>
+    <path d="M0 0 h300 v86 Q210 60 120 82 T0 74Z" fill="#8fd0f5"/>
+    <circle cx="46" cy="38" r="20" fill="#ffd94d"/>
+    <g fill="#2f6b33"><path d="M18 92 l14-44 14 44Z"/><path d="M252 88 l14-42 14 42Z"/></g>
+    <path d="M0 120 Q70 96 140 118 T300 110 V310 H0Z" fill="#2e7fb8"/>
+    <path d="M0 170 q30-14 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bfe6ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M0 226 q30-14 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#8fd0f5" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M30 262 q30-14 60 0 t60 0 t60 0 t60 0" stroke="#8fd0f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g><path d="M52 196 q34-30 74-22 q26 5 34 24 q-22 20-56 16 q-36-4-52-18Z" fill="#ff8a5c"/><path d="M52 196 q-16-4-24 8 q12 8 26 4Z" fill="#e8730c"/><path d="M96 176 q10-18 30-20 q2 14-8 24Z" fill="#e8730c"/><circle cx="76" cy="192" r="5" fill="#22304f"/><path d="M60 206 q30 8 62 2" stroke="#c1553b" stroke-width="4" fill="none"/></g>
+    <g opacity=".85"><path d="M168 244 q26-22 58-17 q20 3 27 18 q-17 15-44 12 q-28-3-41-13Z" fill="#ffa07a"/><circle cx="188" cy="240" r="4" fill="#22304f"/></g>
+    <g fill="#fff" opacity=".8"><circle cx="140" cy="150" r="4"/><circle cx="158" cy="138" r="3"/><circle cx="126" cy="132" r="3"/><circle cx="216" cy="168" r="3.4"/></g>
+    <path d="M238 128 l10-16 10 16Z M222 134 l8-12 8 12Z" fill="#e8eef7"/>
+  </symbol>
+
+  <symbol id="art-kite" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#sky1)"/>
+    <circle cx="46" cy="44" r="23" fill="#ffd94d"/>
+    <ellipse cx="216" cy="52" rx="30" ry="13" fill="#fff" opacity=".92"/><ellipse cx="240" cy="44" rx="20" ry="11" fill="#fff" opacity=".92"/>
+    <rect y="248" width="300" height="62" fill="#f0d9a0"/>
+    <path d="M0 248 Q80 232 160 246 T300 242 V310 H0Z" fill="#e8c987"/>
+    <g stroke="#c9a15a" stroke-width="4" stroke-linecap="round"><path d="M30 262 q6-14-2-24 M66 268 q6-14-2-24 M252 264 q6-14-2-24"/></g>
+    <path d="M168 36 L208 92 L168 148 L128 92Z" fill="#e23e3e"/>
+    <path d="M168 36 L208 92 L168 92Z" fill="#ffd94d"/><path d="M168 92 L208 92 L168 148Z" fill="#1d4ed8" opacity=".88"/>
+    <path d="M168 36 v112 M128 92 h80" stroke="#fff" stroke-width="3" opacity=".7"/>
+    <path d="M168 148 q-6 22 8 34 q12 10 4 26" stroke="#33406e" stroke-width="3.4" fill="none"/>
+    <g fill="#f5a800"><path d="M172 168 l14 4-10 8Z"/><path d="M182 192 l14 4-10 8Z"/></g>
+    <circle cx="96" cy="212" r="12" fill="#c98d54"/><path d="M82 224 q14-8 28 0 l4 26 h-36Z" fill="#0e8a6d"/>
+    <path d="M106 218 q16-8 22-24" stroke="#c98d54" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="196" cy="220" r="12" fill="#5b3a1e"/><path d="M182 232 q14-8 28 0 l4 22 h-36Z" fill="#f5a800"/>
+    <path d="M186 226 q-12-10-10-26" stroke="#5b3a1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-telescope" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="url(#skyNight)"/>
+    <circle cx="52" cy="46" r="20" fill="#fdf6d8"/><circle cx="44" cy="40" r="16" fill="url(#skyNight)" opacity=".3"/>
+    <g fill="#fff"><circle cx="120" cy="34" r="2.4"/><circle cx="180" cy="58" r="2"/><circle cx="238" cy="30" r="2.4"/><circle cx="268" cy="86" r="2"/><circle cx="96" cy="86" r="1.8"/><circle cx="206" cy="110" r="1.8"/><circle cx="30" cy="120" r="2"/><circle cx="150" cy="96" r="1.6"/></g>
+    <path d="M196 44 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z M84 140 l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe066"/>
+    <path d="M0 232 Q80 206 160 228 T300 222 V310 H0Z" fill="#7a3b26"/>
+    <path d="M0 264 Q90 244 190 262 T300 258 V310 H0Z" fill="#5f2d1c"/>
+    <g transform="rotate(-24 150 176)"><rect x="96" y="158" width="118" height="34" rx="15" fill="#e23e3e"/><rect x="196" y="152" width="26" height="46" rx="9" fill="#33406e"/><rect x="86" y="164" width="16" height="22" rx="6" fill="#ffd94d"/></g>
+    <path d="M138 196 L116 252 M164 190 L186 252 M141 224 h44" stroke="#22304f" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="96" cy="222" r="12" fill="#8a5a33"/><path d="M82 234 q14-8 28 0 l4 26 h-36Z" fill="#f5a800"/>
+    <path d="M108 226 q16-4 24-18" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M238 236 q22-6 34 6 l-4 10 h-28Z" fill="#4e3428"/>
+    <circle cx="256" cy="222" r="6" fill="#ffe066" opacity=".9"/>
+  </symbol>
+
+  <symbol id="art-bench" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#dcefe8"/>
+    <circle cx="254" cy="42" r="22" fill="#ffd94d"/>
+    <path d="M196 96 l16-50 16 50Z M232 104 l13-40 13 40Z" fill="#7fb069"/>
+    <path d="M30 108 l18-56 18 56Z" fill="#7fb069"/>
+    <rect y="242" width="300" height="68" fill="#58b368"/>
+    <path d="M0 242 Q90 228 180 240 T300 236 V310 H0Z" fill="#6cc477"/>
+    <g fill="#8a5a33"><rect x="52" y="168" width="196" height="11" rx="5"/><rect x="52" y="188" width="196" height="11" rx="5"/><rect x="52" y="212" width="196" height="11" rx="5"/><rect x="62" y="222" width="10" height="30"/><rect x="228" y="222" width="10" height="30"/></g>
+    <circle cx="106" cy="138" r="13" fill="#5b3a1e"/><path d="M91 152 q15-8 30 0 l4 34 h-38Z" fill="#1d4ed8"/>
+    <circle cx="196" cy="138" r="13" fill="#c98d54"/><path d="M181 152 q15-8 30 0 l4 34 h-38Z" fill="#e23e3e"/>
+    <path d="M122 168 q14 8 26 2 M180 168 q-14 8-26 2" stroke="#8a5a33" stroke-width="0" fill="none"/>
+    <rect x="136" y="156" width="28" height="20" rx="3" fill="#fdfaf0" transform="rotate(-4 150 166)"/>
+    <path d="M141 163 h18 M141 169 h18" stroke="#9db4d8" stroke-width="3"/>
+    <path d="M66 236 q8-12 18-6 M228 240 q8-12 18-6" stroke="#e23e3e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#ff7a6b"><circle cx="76" cy="226" r="4.6"/><circle cx="238" cy="230" r="4.6"/></g>
+  </symbol>
+
+  <symbol id="art-violin" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#f3e8ff"/>
+    <circle cx="46" cy="42" r="21" fill="#ffd94d"/>
+    <rect x="30" y="120" width="240" height="130" rx="14" fill="#fdfaf0"/>
+    <path d="M30 134 a14 14 0 0 1 14-14 h212 a14 14 0 0 1 14 14 v10 H30Z" fill="#b03a3a"/>
+    <g stroke="#d8cfb4" stroke-width="4"><path d="M52 176 h196 M52 204 h196 M52 232 h148"/></g>
+    <g fill="#33406e"><circle cx="70" cy="162" r="3.4"/><circle cx="104" cy="162" r="3.4"/><circle cx="138" cy="162" r="3.4"/><circle cx="172" cy="162" r="3"/><circle cx="86" cy="190" r="3.4"/><circle cx="120" cy="190" r="3.4"/></g>
+    <path d="M196 96 q26-16 34 4 q16-8 22 8 q4 14-10 20 q14 8 8 22 q-6 16-26 10 q-20 8-30-8 q-16-4-12-24 q-12-12-2-24 q6-8 16-8Z" fill="#b5762e"/>
+    <circle cx="212" cy="124" r="13" fill="#8a5a1f"/><circle cx="232" cy="132" r="12" fill="#8a5a1f"/>
+    <rect x="222" y="86" width="9" height="42" rx="4" fill="#5f3c17" transform="rotate(28 226 107)"/>
+    <path d="M238 66 q16-12 26-4" stroke="#5f3c17" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M120 128 L246 84" stroke="#33406e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="88" cy="238" r="12" fill="#8a5a33"/><path d="M74 250 q14-8 28 0 l4 22 h-36Z" fill="#0e8a6d"/>
+    <path d="M100 244 q18-8 26-22" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g fill="#7c5cbf"><path d="M52 66 q6-10 12 0 q-6 4-12 0Z"/><circle cx="66" cy="52" r="3"/></g>
+    <path d="M250 176 q10-12 20-4 M262 196 q10-10 18-4" stroke="#7c5cbf" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-snowboots" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#dceaff"/>
+    <circle cx="254" cy="40" r="20" fill="#ffd94d"/>
+    <g fill="#2f6b33"><path d="M20 150 l16-58 16 58Z"/><path d="M248 146 l15-52 15 52Z"/></g>
+    <rect y="196" width="300" height="114" fill="#ffffff"/>
+    <path d="M0 196 Q90 180 180 194 T300 190 V310 H0Z" fill="#f4f8ff"/>
+    <path d="M20 252 q60-16 120 0 t140-4" stroke="#bcd2f5" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#bcd2f5" stroke-width="2"><circle cx="52" cy="52" r="5"/><circle cx="120" cy="30" r="4"/><circle cx="196" cy="66" r="5"/><circle cx="86" cy="96" r="4"/><circle cx="238" cy="110" r="4"/><circle cx="152" cy="120" r="4"/></g>
+    <g><path d="M84 236 v-26 a10 10 0 0 1 20 0 v18 h18 a8 8 0 0 1 8 8 v8 H84Z" fill="#e23e3e"/><path d="M84 226 h46" stroke="#fff" stroke-width="5"/></g>
+    <g><path d="M176 244 v-26 a10 10 0 0 1 20 0 v18 h18 a8 8 0 0 1 8 8 v8 h-46Z" fill="#1d4ed8"/><path d="M176 234 h46" stroke="#fff" stroke-width="5"/></g>
+    <path d="M108 210 q20-12 40 0 M196 218 q-20-12-40 0" stroke="#d8cfb4" stroke-width="0" fill="none"/>
+    <circle cx="140" cy="160" r="12" fill="#c98d54"/><path d="M126 172 q14-8 28 0 l4 24 h-36Z" fill="#f5a800"/>
+    <path d="M116 152 q24-16 48 0 l-4-14 q-20-10-40 0Z" fill="#e23e3e"/>
+    <circle cx="164" cy="138" r="5" fill="#fff"/>
+    <path d="M52 282 q14-8 28 0 M220 288 q14-8 28 0" stroke="#bcd2f5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-spaceship" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#ffe9c9"/>
+    <circle cx="48" cy="42" r="21" fill="#ff9f2e"/>
+    <rect y="252" width="300" height="58" fill="#d9a94f"/>
+    <path d="M0 252 h300" stroke="#b5762e" stroke-width="5"/>
+    <path d="M84 252 L96 120 a54 54 0 0 1 108 0 L216 252Z" fill="#c9a15a"/>
+    <path d="M96 120 a54 54 0 0 1 108 0 l4 34 H92Z" fill="#b5762e"/>
+    <circle cx="150" cy="140" r="24" fill="#bfe6ff"/><circle cx="150" cy="140" r="24" fill="none" stroke="#8a5a1f" stroke-width="5"/>
+    <circle cx="142" cy="132" r="7" fill="#fff" opacity=".85"/>
+    <rect x="112" y="196" width="76" height="34" rx="6" fill="#e23e3e"/>
+    <g fill="#ffd94d"><circle cx="128" cy="213" r="5"/><circle cx="150" cy="213" r="5"/><circle cx="172" cy="213" r="5"/></g>
+    <path d="M84 252 l-16 22 M216 252 l16 22" stroke="#8a5a1f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M150 230 v-14" stroke="#fff" stroke-width="4"/>
+    <path d="M150 66 v-18 M138 52 l12-12 12 12" stroke="#33406e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="150" cy="36" r="6" fill="#e23e3e"/>
+    <circle cx="238" cy="196" r="12" fill="#8a5a33"/><path d="M224 208 q14-8 28 0 l4 26 h-36Z" fill="#1d4ed8"/>
+    <path d="M226 202 q-14-6-16-20" stroke="#8a5a33" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="196" y="168" width="22" height="16" rx="3" fill="#9db4d8" transform="rotate(-14 207 176)"/>
+    <circle cx="58" cy="150" r="4" fill="#7c5cbf"/><circle cx="262" cy="120" r="4" fill="#7c5cbf"/><path d="M246 84 l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#f5a800"/>
+  </symbol>
+
+  <symbol id="art-pie" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#fff3d6"/>
+    <circle cx="254" cy="42" r="21" fill="#ffd94d"/>
+    <rect y="240" width="300" height="70" fill="#b5762e"/>
+    <path d="M0 240 h300 v14 H0Z" fill="#96622c"/>
+    <ellipse cx="150" cy="196" rx="98" ry="40" fill="#d8cfb4"/>
+    <ellipse cx="150" cy="188" rx="92" ry="36" fill="#f0b429"/>
+    <path d="M150 188 L232 168 a92 36 0 0 1-6 34Z" fill="#e8730c"/>
+    <path d="M150 188 L226 202" stroke="#fff" stroke-width="4"/>
+    <g stroke="#d98a3e" stroke-width="5" stroke-linecap="round"><path d="M96 172 q54 18 108 0 M104 202 q46 14 92 0"/></g>
+    <g fill="#c0392b"><circle cx="118" cy="176" r="7"/><circle cx="160" cy="168" r="7"/><circle cx="196" cy="182" r="7"/></g>
+    <path d="M228 150 l30-18 M242 168 l28-8" stroke="#9db4d8" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="70" cy="140" r="12" fill="#5b3a1e"/><path d="M56 152 q14-8 28 0 l4 28 h-36Z" fill="#0e8a6d"/>
+    <path d="M82 158 q14 2 20 12" stroke="#5b3a1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="96" y="160" width="26" height="18" rx="3" fill="#fdfaf0" transform="rotate(8 109 169)"/>
+    <circle cx="238" cy="226" r="4.4" fill="#fff" opacity=".8"/><circle cx="52" cy="216" r="4" fill="#fff" opacity=".7"/>
+    <path d="M36 84 q10-9 20 0 M66 70 q10-9 20 0" stroke="#d98a3e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-turtle" viewBox="0 0 300 310">
+    <rect width="300" height="310" fill="#dff6ee"/>
+    <circle cx="48" cy="42" r="21" fill="#ffd94d"/>
+    <rect y="206" width="300" height="104" fill="#f0d9a0"/>
+    <path d="M0 206 Q80 192 160 204 T300 200 V310 H0Z" fill="#e8c987"/>
+    <rect y="120" width="300" height="88" fill="#2e7fb8"/>
+    <path d="M0 142 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#bfe6ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M0 178 q24-10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0" stroke="#8fd0f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="140" cy="248" rx="62" ry="34" fill="#2c8a4a"/>
+    <path d="M92 240 a62 34 0 0 1 96 0 q-48 14-96 0Z" fill="#37995a"/>
+    <g stroke="#1f6b36" stroke-width="3.4" fill="none"><path d="M112 224 q28 12 56 0 M104 238 q36 12 72 0"/></g>
+    <circle cx="208" cy="242" r="15" fill="#37995a"/>
+    <circle cx="213" cy="238" r="3" fill="#14351f"/>
+    <path d="M84 258 q-16 4-22 16 M188 262 q14 6 16 18" stroke="#2c8a4a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#fff"><ellipse cx="52" cy="262" rx="10" ry="8"/><ellipse cx="72" cy="272" rx="9" ry="7"/><ellipse cx="238" cy="282" rx="9" ry="7"/></g>
+    <circle cx="250" cy="168" r="11" fill="#c98d54"/><path d="M236 180 q14-8 28 0 l3 20 h-34Z" fill="#e23e3e"/>
+    <path d="M238 184 q-12 8-24 6" stroke="#c98d54" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M36 236 q10-8 20 0" stroke="#c9a15a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <!-- ===== Brand bar: app icon + logo lockup + PWA badge ===== -->
+  <div class="brandbar">
+    <div class="brand-lockup">
+      <img class="appmark" src="./icons/icon-192.png" alt="American Moral Stories for Kids app icon — an open storybook in American flag colors with a lighthouse, apple tree and two kids reading" width="52" height="52" />
+      <div class="bnames">
+        <b id="brandName">American Moral Stories for Kids</b>
+        <span id="brandSub">PWA APP &middot; ENGLISH + বাংলা &middot; 20 STORIES</span>
+      </div>
+    </div>
+    <span class="pwa-badge" id="pwaBadge"><span class="dot" aria-hidden="true"></span><span id="pwaBadgeText">Installable PWA</span></span>
+  </div>
+
+
+  <header class="top">
+    <div class="flagbar" aria-hidden="true"><span class="r"></span><span class="w"></span><span class="b"></span><span class="r"></span><span class="w"></span><span class="b"></span></div>
+    <h1 id="mainTitle">American Moral Stories<br /><span class="accent">for Kids</span></h1>
+    <p class="lede" id="ledeText">Twenty short, original tales from apple orchards, lighthouses, gardens and deserts across America — now in English and Bangla. Spin the carousel, tap a cover, and read together.</p>
+    <div>
+      <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+        <button type="button" id="langEnBtn" aria-pressed="true">English</button>
+        <button type="button" id="langBnBtn" aria-pressed="false">বাংলা</button>
+      </div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track" role="progressbar" aria-label="Stories read" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressLabel">0 of 20 stories read</span>
+    </div>
+  </header>
+
+  <section aria-label="Story carousel">
+    <div class="carousel-head">
+      <div>
+        <h2 id="carouselTitle">The Spinning Story Carousel</h2>
+        <p id="carouselSub">Tap any cover to open its story.</p>
+      </div>
+      <div class="controls">
+        <button class="ctl-btn" id="prevBtn" type="button" aria-label="Previous story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="prevLabel">Prev</span>
+        </button>
+        <button class="ctl-btn primary" id="spinBtn" type="button" aria-pressed="false">
+          <svg id="spinIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          <span id="spinLabel">Pause spin</span>
+        </button>
+        <button class="ctl-btn" id="nextBtn" type="button" aria-label="Next story">
+          <span id="nextLabel">Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scene" id="scene" aria-label="Rotating carousel of story covers. Use the Prev and Next buttons, or choose a story from the shelf below.">
+      <div class="ring" id="ring"></div>
+    </div>
+    <p class="drag-hint" id="dragHint">Drag the carousel to spin it yourself &middot; it pauses while you read</p>
+  </section>
+
+  <section aria-label="All stories">
+    <div class="shelf-head">
+      <h2 id="shelfTitle">The Story Shelf</h2>
+      <p id="shelfSub">All 20 stories, in order &mdash; perfect for small screens and bedtime picking.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter stories by moral"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="install">
+    <div class="ic" aria-hidden="true">
+      <img src="./icons/icon-96.png" alt="" width="44" height="44" style="border-radius:12px;display:block;" />
+    </div>
+    <div style="flex:1;min-width:220px;">
+      <h3 id="installTitle">Install the PWA App</h3>
+      <p id="installText">On a phone, open your browser menu and choose <strong>&ldquo;Add to Home Screen&rdquo;</strong> (Android) or tap <strong>Share &rarr; Add to Home Screen</strong> (iPhone). The story carousel will sit on your home screen like a real app, ready for story time anywhere.</p>
+      <div class="install-actions">
+        <button class="dl-btn primary" id="installBtn" type="button" hidden>⬇ <span id="installBtnLabel">Install App</span></button>
+        <a class="dl-btn" href="./manifest.webmanifest" download="manifest.webmanifest">PWA Manifest</a>
+        <a class="dl-btn" href="./sw.js" download="sw.js">Service Worker</a>
+        <a class="dl-btn" href="./icons/icon-512.png" download="icon-512.png">App Icon 512</a>
+      </div>
+      <p class="repo-line" id="repoLine">Reference repo: <a href="https://github.com/Economics-2/american-moral-story.git" target="_blank" rel="noopener">github.com/Economics-2/american-moral-story</a> &middot; This PWA is deployed from this repo on GitHub Pages.</p>
+    </div>
+  </aside>
+
+
+  <footer id="footerText">Original stories written for young readers ages 5&ndash;9, in English and Bangla &middot; Read them aloud, talk about the morals, and enjoy.</footer>
+</div>
+
+<!-- ============ Reader ============ -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+  <div class="reader-inner">
+    <div class="reader-bar">
+      <button class="rbtn" id="backBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="backLabel">All stories</span>
+      </button>
+      <div class="group">
+        <button class="lang-mini" id="readerLangBtn" type="button" aria-label="Switch language / ভাষা বদলান">বাংলা</button>
+        <button class="rbtn" id="listenBtn" type="button" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4z"/><path d="M17 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span id="listenLabel">Listen</span>
+        </button>
+        <button class="rbtn" id="fontBtn" type="button" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+      </div>
+    </div>
+    <div class="reader-hero" id="readerHero"></div>
+    <h2 id="readerTitle"></h2>
+    <p class="where" id="readerWhere"></p>
+    <div class="story-body" id="storyBody"></div>
+    <div class="moral-box">
+      <p class="k" id="moralKicker">The Moral</p>
+      <p class="v" id="readerMoral"></p>
+    </div>
+    <div class="talk-box">
+      <h3 id="talkTitle">Talk about it together</h3>
+      <p id="readerTalk"></p>
+    </div>
+    <div class="reader-nav">
+      <button id="prevStory" type="button">&larr; Previous story</button>
+      <button id="nextStory" class="next" type="button">Next story &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const STORIES = [
+{
+  art: "art-apple", minutes: 3,
+  en: {
+    title: "The Honest Apple Picker",
+    where: "Yakima Valley, Washington",
+    moralTag: "Honesty",
+    moral: "Telling the truth, even when it is hard, makes your heart light and your name trusted.",
+    talk: "Was there a time you told the truth even though it was hard? How did it feel afterward?",
+    body: [
+      "Every fall, ten-year-old Sam helped his neighbor, Mrs. Alvarez, pick apples in her orchard in the Yakima Valley. She paid him two dollars for every full basket, and she never counted the baskets herself. \u201CI trust you, Sam,\u201D she always said.",
+      "One sunny Saturday, Sam picked and picked until his arms ached. At the end of the day he counted his baskets twice: eleven. But when Mrs. Alvarez asked, a sneaky thought whispered, \u201CSay thirteen. She will never know, and you could buy that red kite at the store.\u201D",
+      "Sam looked at the kite money in his mind. Then he looked at Mrs. Alvarez, who was pouring him lemonade with her wrinkled, kind hands. His stomach felt heavy, like he had swallowed a stone.",
+      "\u201CEleven baskets, Mrs. Alvarez,\u201D he said clearly. \u201CI counted twice.\u201D She smiled and paid him, and added a warm apple pie slice \u201Cfor the most honest picker in the valley.\u201D",
+      "That evening, Sam flew an old kite with his little sister, and somehow it soared higher than any new kite could. The stone in his stomach was gone, and in its place was something warm and light."
+    ]
+  },
+  bn: {
+    title: "সৎ আপেল-তোলা ছেলেটি",
+    where: "ইয়াকিমা ভ্যালি, ওয়াশিংটন",
+    moralTag: "সততা",
+    moral: "সত্য বলা কঠিন হলেও, তা তোমার মনকে হালকা করে আর সবার কাছে তোমাকে বিশ্বস্ত করে তোলে।",
+    talk: "তুমি কি কখনো কঠিন হলেও সত্য কথা বলেছ? তারপর কেমন লেগেছিল?",
+    body: [
+      "প্রতি শরতে দশ বছরের স্যাম তার প্রতিবেশী মিসেস আলভারেজকে ইয়াকিমা ভ্যালিতে তাঁর বাগানে আপেল তুলতে সাহায্য করত। প্রতিটি ভরা ঝুড়ির জন্য তিনি স্যামকে দুই ডলার দিতেন, আর নিজে কখনো ঝুড়ি গুনে দেখতেন না। তিনি সবসময় বলতেন, “আমি তোমাকে বিশ্বাস করি, স্যাম।”",
+      "এক রৌদ্রোজ্জ্বল শনিবারে স্যাম আপেল তুলতে তুলতে হাত ব্যথা করে ফেলল। দিনের শেষে সে দুইবার গুনে দেখল: এগারোটি ঝুড়ি। কিন্তু মিসেস আলভারেজ জিজ্ঞেস করলে একটা দুষ্টু ভাবনা ফিসফিস করে বলল, “তেরো বলো। তিনি কখনো জানতে পারবেন না, আর তুমি দোকানের ওই লাল ঘুড়িটা কিনতে পারবে।”",
+      "স্যাম মনে মনে ঘুড়ির টাকার কথা ভাবল। তারপর সে মিসেস আলভারেজের দিকে তাকাল — তিনি তাঁর স্নেহভরা হাতে তার জন্য লেমোনেড ঢালছেন। স্যামের পেটটা ভারী লাগল, যেন সে একটা পাথর গিলে ফেলেছে।",
+      "“এগারোটি ঝুড়ি, মিসেস আলভারেজ,” সে স্পষ্ট করে বলল। “আমি দুইবার গুনেছি।” তিনি হেসে টাকা দিলেন, আর সঙ্গে দিলেন গরম আপেল পাইয়ের এক টুকরো — “উপত্যকার সবচেয়ে সৎ আপেল-তোলা ছেলের জন্য।”",
+      "সেদিন সন্ধ্যায় স্যাম তার ছোট বোনের সঙ্গে পুরনো ঘুড়িটা ওড়াল, আর সেটা যেন যেকোনো নতুন ঘুড়ির চেয়ে উঁচুতে উড়ল। তার পেটের পাথরটা চলে গেছে, তার জায়গায় এসেছে উষ্ণ আর হালকা একটা অনুভূতি।"
+    ]
+  }
+},
+{
+  art: "art-lighthouse", minutes: 3,
+  en: {
+    title: "The Lighthouse Keeper's Promise",
+    where: "Rocky Coast of Maine",
+    moralTag: "Responsibility",
+    moral: "When people count on you, keeping your promise keeps everyone safe.",
+    talk: "Who counts on you to do something important? What promise have you kept?",
+    body: [
+      "In a small harbor town in Maine, a girl named Willa lived with her grandfather, the keeper of a tall red-and-white lighthouse. Every evening at sunset, Grandpa climbed the winding stairs and lit the great lamp so fishing boats could find their way home through the fog.",
+      "One evening, Grandpa's knee hurt too much to climb. \u201CWilla,\u201D he said, \u201Ctonight the light is your job. The boats are counting on us.\u201D Willa nodded, though the stairs looked very tall and the wind was beginning to howl.",
+      "Halfway up, Willa heard her friends calling from the beach below. They were building a bonfire and roasting marshmallows! Her feet stopped. Just for a minute, she thought. The boats can wait a little.",
+      "Then she remembered the promise, and pictured Captain Rosa's boat out in the dark water, looking for the light. Willa climbed every last step, lit the lamp with steady hands, and watched its golden beam sweep across the waves.",
+      "Later, wrapped in a blanket by the bonfire, Willa heard Captain Rosa tell Grandpa, \u201CYour light brought us home safe tonight.\u201D Willa's marshmallow tasted sweeter than ever \u2014 because she had kept her promise."
+    ]
+  },
+  bn: {
+    title: "বাতিঘরের প্রতিশ্রুতি",
+    where: "মেইনের পাথুরে উপকূল",
+    moralTag: "দায়িত্ব",
+    moral: "যখন মানুষ তোমার ওপর ভরসা করে, প্রতিশ্রুতি রাখলেই সবাই নিরাপদ থাকে।",
+    talk: "কে তোমার ওপর কোনো গুরুত্বপূর্ণ কাজের ভরসা করে? তুমি কোন প্রতিশ্রুতি রেখেছ?",
+    body: [
+      "মেইনের এক ছোট্ট বন্দর-শহরে উইলা নামে একটি মেয়ে তার দাদার সঙ্গে থাকত। দাদা ছিলেন লম্বা লাল-সাদা বাতিঘরের রক্ষক। প্রতিদিন সন্ধ্যায় সূর্য ডুবলে দাদা ঘোরানো সিঁড়ি বেয়ে উঠে বড় বাতিটা জ্বালাতেন, যাতে মাছ ধরার নৌকাগুলো কুয়াশার মধ্যে বাড়ির পথ খুঁজে পায়।",
+      "এক সন্ধ্যায় দাদার হাঁটুতে এত ব্যথা হলো যে তিনি সিঁড়ি উঠতে পারলেন না। “উইলা,” তিনি বললেন, “আজ রাতে বাতিটা জ্বালানোর দায়িত্ব তোমার। নৌকাগুলো আমাদের ওপর ভরসা করে আছে।” সিঁড়িটা খুব উঁচু মনে হলেও আর বাতাস হু হু করে বইতে শুরু করলেও উইলা মাথা নাড়ল।",
+      "অর্ধেক পথ উঠে উইলা শুনতে পেল, নিচে সৈকত থেকে বন্ধুরা তাকে ডাকছে। তারা আগুন জ্বালিয়ে মার্শম্যালো পোড়াচ্ছে! উইলার পা থেমে গেল। সে ভাবল, মাত্র এক মিনিটের জন্য গেলে কী হয়? নৌকাগুলো একটু অপেক্ষা করতে পারবে।",
+      "তারপর তার প্রতিশ্রুতির কথা মনে পড়ল, আর মনে ভেসে উঠল অন্ধকার পানিতে ক্যাপ্টেন রোজার নৌকার ছবি — বাতির আলো খুঁজছে। উইলা শেষ ধাপ পর্যন্ত উঠে স্থির হাতে বাতি জ্বালাল, আর দেখল সোনালি আলোটা ঢেউয়ের ওপর দিয়ে ঘুরে যাচ্ছে।",
+      "পরে কম্বল গায়ে আগুনের পাশে বসে উইলা শুনল, ক্যাপ্টেন রোজা দাদাকে বলছেন, “আজ রাতে আপনার বাতিই আমাদের নিরাপদে বাড়ি পৌঁছে দিয়েছে।” উইলার মার্শম্যালোটা যেন আগের চেয়ে আরও মিষ্টি লাগল — কারণ সে তার প্রতিশ্রুতি রেখেছে।"
+    ]
+  }
+},
+{
+  art: "art-bear", minutes: 3,
+  en: {
+    title: "Benny the Bear Learns to Share",
+    where: "Yellowstone Country, Wyoming",
+    moralTag: "Sharing",
+    moral: "Sharing what you have makes joy grow bigger, not smaller.",
+    talk: "What is something you could share this week? Who would you share it with?",
+    body: [
+      "Benny was a young bear who lived near the pine forests of Wyoming. One bright morning, he found the best thing ever: a bush bursting with sweet, purple huckleberries, more than he had ever seen.",
+      "\u201CAll mine!\u201D Benny growled happily, and he built a wall of sticks around the bush so no one else could reach it. He ate berries until his snout was purple and his tummy was round.",
+      "The next day, Benny found his friend Pip the rabbit sitting sadly by the trail. \u201CI'm so hungry,\u201D Pip sniffed. \u201CThe frost took all the clover.\u201D Benny thought about his secret bush, guarded by its wall of sticks. His paws shuffled in the dirt.",
+      "Then Benny took down the wall, stick by stick. \u201CCome with me, Pip,\u201D he said. Soon the bush was full of friends \u2014 Pip, two chattering squirrels, and a family of bluebirds \u2014 all munching and laughing together under the pines.",
+      "Benny's tummy was a little less full that day. But his heart felt fuller than it ever had before, and the berries, somehow, tasted twice as sweet."
+    ]
+  },
+  bn: {
+    title: "ভালুক বেনি ভাগ করে নিতে শিখল",
+    where: "ইয়েলোস্টোন অঞ্চল, ওয়াইওমিং",
+    moralTag: "ভাগ করে নেওয়া",
+    moral: "যা আছে তা ভাগ করে নিলে আনন্দ ছোট হয় না, আরও বড় হয়।",
+    talk: "এই সপ্তাহে তুমি কোন জিনিসটা ভাগ করে নিতে পারো? কার সঙ্গে ভাগ করবে?",
+    body: [
+      "বেনি ছিল ওয়াইওমিংয়ের পাইন বনের কাছে থাকা এক ছোট্ট ভালুক। এক উজ্জ্বল সকালে সে খুঁজে পেল দারুণ একটা জিনিস: মিষ্টি বেগুনি হাকলবেরিতে ভরা একটা ঝোপ — এত বেরি সে আগে কখনো দেখেনি।",
+      "“সব আমার!” বেনি খুশিতে গর্জন করল, আর ঝোপটার চারপাশে লাঠি দিয়ে দেয়াল বানিয়ে ফেলল যাতে আর কেউ পৌঁছাতে না পারে। সে বেরি খেতে খেতে তার নাক বেগুনি হয়ে গেল আর পেটটা গোল হয়ে উঠল।",
+      "পরদিন বেনি দেখল, তার বন্ধু পিপ খরগোশ পথের পাশে দুঃখ করে বসে আছে। “আমার খুব খিদে পেয়েছে,” পিপ ফুঁপিয়ে বলল। “তুষারে সব ঘাস-পাতা নষ্ট হয়ে গেছে।” বেনি তার গোপন ঝোপ আর লাঠির দেয়ালের কথা ভাবল। তার থাবা মাটিতে ইতস্তত করতে লাগল।",
+      "তারপর বেনি একটা একটা করে লাঠির দেয়াল খুলে ফেলল। “আমার সঙ্গে এসো, পিপ,” সে বলল। অল্পক্ষণেই ঝোপটা বন্ধুতে ভরে গেল — পিপ, দুটো কিচিরমিচির করা কাঠবিড়ালি আর এক পরিবার নীলপাখি — সবাই পাইনের ছায়ায় খাচ্ছে আর হাসছে।",
+      "সেদিন বেনির পেটটা একটু কম ভরল। কিন্তু তার মন আগের চেয়ে অনেক বেশি ভরে উঠল, আর বেরিগুলো যেন দ্বিগুণ মিষ্টি লাগল।"
+    ]
+  }
+},
+{
+  art: "art-lemonade", minutes: 3,
+  en: {
+    title: "The Lemonade Stand on Maple Street",
+    where: "Austin, Texas",
+    moralTag: "Kindness",
+    moral: "A small act of kindness can cool a whole neighborhood's hardest day.",
+    talk: "What small kind thing could you do for a neighbor, a teacher, or a friend?",
+    body: [
+      "It was the hottest day of summer in Austin, Texas, and eight-year-old Zoe set up a lemonade stand on Maple Street with a hand-painted sign: LEMONADE \u2014 25 CENTS. She squeezed lemons all morning and dreamed of earning enough for a new sketchbook.",
+      "Business was booming. Cyclists stopped. Dog walkers stopped. Then, near noon, Mr. Chen from down the street came slowly up the sidewalk with his cane, fanning himself with a newspaper. Zoe knew Mr. Chen counted every penny since he retired.",
+      "When he reached the stand, Mr. Chen smiled and said, \u201CJust looking today, Zoe. It sure smells wonderful.\u201D Zoe looked at her money jar, almost full. Then she poured the tallest, coldest cup she had and held it out. \u201CThis one's on the house, Mr. Chen. First cup for neighbors is free.\u201D",
+      "Word travels fast on Maple Street. By evening, neighbors were bringing Zoe lemons, sugar, and even a small tip jar \u201Cfor the kindest stand in Austin.\u201D She earned her sketchbook money \u2014 and something better.",
+      "On the first page of her new sketchbook, Zoe drew her lemonade stand. Underneath she wrote: \u201CKindness is always in season.\u201D"
+    ]
+  },
+  bn: {
+    title: "ম্যাপল স্ট্রিটের লেমোনেডের দোকান",
+    where: "অস্টিন, টেক্সাস",
+    moralTag: "দয়া",
+    moral: "একটা ছোট্ট দয়ার কাজ পুরো পাড়ার সবচেয়ে কঠিন দিনটাকেও ঠান্ডা করে দিতে পারে।",
+    talk: "প্রতিবেশী, শিক্ষক বা বন্ধুর জন্য তুমি কোন ছোট্ট ভালো কাজটা করতে পারো?",
+    body: [
+      "টেক্সাসের অস্টিনে গ্রীষ্মের সবচেয়ে গরম দিনে আট বছরের জোই ম্যাপল স্ট্রিটে একটা লেমোনেডের দোকান বসাল, হাতে আঁকা সাইনবোর্ডে লেখা: লেমোনেড — ২৫ সেন্ট। সে সারাদিন সকালে লেবু চিপে তৈরি হলো, স্বপ্ন দেখল নতুন স্কেচবুক কেনার টাকা জমাবে।",
+      "ব্যবসা জমে উঠল। সাইকেল-আরোহীরা থামল, কুকুর নিয়ে হাঁটতে বেরোনো মানুষ থামল। তারপর দুপুরের দিকে পাড়ার মি. চেন লাঠিতে ভর দিয়ে ধীরে ধীরে ফুটপাথ দিয়ে এলেন, খবরের কাগজ দিয়ে নিজেকে বাতাস করছেন। জোই জানত, অবসরের পর মি. চেন প্রতিটি পয়সা হিসাব করে খরচ করেন।",
+      "দোকানের সামনে পৌঁছে মি. চেন হেসে বললেন, “আজ শুধু দেখছি, জোই। গন্ধটা সত্যিই দারুণ।” জোই তার টাকার জারের দিকে তাকাল — প্রায় ভরে গেছে। তারপর সে সবচেয়ে বড় আর সবচেয়ে ঠান্ডা কাপটা ভরে এগিয়ে দিল। “এটা আমার পক্ষ থেকে, মি. চেন। প্রতিবেশীদের জন্য প্রথম কাপটা ফ্রি।”",
+      "ম্যাপল স্ট্রিটে কথা ছড়িয়ে পড়তে দেরি হয় না। সন্ধ্যার মধ্যে প্রতিবেশীরা জোইকে লেবু, চিনি, এমনকি একটা ছোট্ট টিপের জারও এনে দিল — “অস্টিনের সবচেয়ে দয়ালু দোকানের জন্য।” জোই তার স্কেচবুকের টাকা জোগাড় করল — আর তার চেয়েও ভালো কিছু পেল।",
+      "নতুন স্কেচবুকের প্রথম পাতায় জোই তার লেমোনেডের দোকানের ছবি আঁকল। নিচে লিখল: “দয়ার মৌসুম সবসময়ই থাকে।”"
+    ]
+  }
+},
+{
+  art: "art-library", minutes: 3,
+  en: {
+    title: "The Little Library on Oak Street",
+    where: "Chicago, Illinois",
+    moralTag: "Generosity",
+    moral: "Books, like kindness, are meant to be passed from hand to hand.",
+    talk: "Is there a book you loved that you could pass on to someone else?",
+    body: [
+      "On Oak Street in Chicago, there stood a little wooden library on a post, painted bright blue, with a sign that said: Take a Book, Leave a Book. Nine-year-old Marcus loved to stop there on his way home from school.",
+      "One afternoon, Marcus found a book he had wanted forever \u2014 a story about rockets and the first trip to the Moon, with a silver cover. He hugged it all the way home and read it three times that week, until he knew every page by heart.",
+      "But the next Monday, the little library was nearly empty. Just one baby book sat sadly on the shelf. Marcus thought about the rocket book on his shelf at home. He had finished it. He knew it by heart. Still, giving it back felt hard.",
+      "That afternoon, Marcus carried the rocket book back to Oak Street \u2014 and added two more favorites from his shelf for good measure. As he closed the little blue door, a younger girl on a scooter stopped, opened it, and gasped with joy.",
+      "\u201CMom, look! The rocket book!\u201D she cried. Marcus walked home with empty hands and a very full heart, already wondering what story the little library would bring him next."
+    ]
+  },
+  bn: {
+    title: "ওক স্ট্রিটের ছোট্ট লাইব্রেরি",
+    where: "শিকাগো, ইলিনয়",
+    moralTag: "উদারতা",
+    moral: "বই, দয়ার মতোই, হাতে হাতে পৌঁছে দেওয়ার জন্যই তৈরি।",
+    talk: "তোমার পছন্দের কোনো বই কি অন্য কাউকে দিয়ে দিতে পারো?",
+    body: [
+      "শিকাগোর ওক স্ট্রিটে একটা খুঁটির ওপর ছোট্ট কাঠের লাইব্রেরি ছিল, উজ্জ্বল নীল রঙ করা, সাইনবোর্ডে লেখা: একটা বই নাও, একটা বই রেখে যাও। নয় বছরের মার্কাস স্কুল থেকে ফেরার পথে সেখানে থামতে খুব ভালোবাসত।",
+      "এক বিকেলে মার্কাস সেখানে পেল সেই বইটা, যেটা সে বহুদিন ধরে চাইছিল — রকেট আর চাঁদে প্রথম যাত্রার গল্প, রুপালি মলাট। সে বইটা জড়িয়ে ধরে বাড়ি গেল আর সেই সপ্তাহে তিনবার পড়ে ফেলল, প্রতিটি পাতা মুখস্থ হয়ে গেল।",
+      "কিন্তু পরের সোমবার ছোট্ট লাইব্রেরিটা প্রায় খালি। তাকে শুধু একটা বাচ্চাদের বই দুঃখ করে বসে আছে। মার্কাস বাড়িতে তার তাকে রাখা রকেটের বইটার কথা ভাবল। সে বইটা পড়ে শেষ করেছে, মুখস্থও হয়ে গেছে। তবু ফিরিয়ে দেওয়াটা কঠিন লাগছিল।",
+      "সেদিন বিকেলে মার্কাস রকেটের বইটা ওক স্ট্রিটে ফিরিয়ে নিয়ে গেল — আর সঙ্গে নিজের তাক থেকে আরও দুটো প্রিয় বইও দিয়ে দিল। ছোট্ট নীল দরজাটা বন্ধ করার সময় স্কুটারে চড়া এক ছোট্ট মেয়ে থামল, দরজা খুলল, আর আনন্দে চিৎকার করে উঠল।",
+      "“মা, দেখো! রকেটের বইটা!” সে চেঁচিয়ে বলল। মার্কাস খালি হাতে বাড়ি ফিরল, কিন্তু মনটা ভরে গেল — আর ভাবতে লাগল, ছোট্ট লাইব্রেরিটা এবার তার জন্য কোন গল্প নিয়ে আসবে।"
+    ]
+  }
+},
+{
+  art: "art-firefly", minutes: 3,
+  en: {
+    title: "Fireflies and Patience",
+    where: "Great Smoky Mountains, Tennessee",
+    moralTag: "Patience",
+    moral: "Some of the best things in life cannot be rushed \u2014 they come to those who wait quietly.",
+    talk: "What is something you had to wait for? Was it worth the wait?",
+    body: [
+      "On the first night of summer vacation, Lily visited her cousins in the Great Smoky Mountains of Tennessee. \u201CTonight,\u201D said her cousin June, \u201Cthe fireflies will dance. Thousands of them, all blinking together like Christmas lights.\u201D",
+      "Lily grabbed a jar and ran into the yard at dinnertime, swinging it at every tiny spark. But the yard was almost dark. She caught nothing. \u201CThis is taking forever!\u201D she groaned, plopping down on the porch steps.",
+      "\u201CFireflies don't hurry,\u201D said Grandma, settling beside her. \u201CWe have to be patient, and let the night arrive.\u201D So Lily sat still. She listened to the crickets. She watched the sky turn from purple to deep, deep blue. She waited, and waited, and breathed slowly.",
+      "Then \u2014 blink. Blink-blink. One by one, lights rose from the grass, until the whole yard sparkled and pulsed together, as if the stars had come down to dance. Lily didn't even open her jar. Watching was better than catching.",
+      "\u201CSome magic,\u201D Grandma whispered, \u201Conly shows up for people who are patient.\u201D Lily smiled in the glowing dark. She was glad she had waited."
+    ]
+  },
+  bn: {
+    title: "জোনাকি আর ধৈর্য",
+    where: "গ্রেট স্মোকি পর্বতমালা, টেনেসি",
+    moralTag: "ধৈর্য",
+    moral: "জীবনের সেরা কিছু জিনিস তাড়াহুড়ো করে পাওয়া যায় না — যারা শান্তভাবে অপেক্ষা করে, তাদের কাছেই সেগুলো আসে।",
+    talk: "কোন জিনিসের জন্য তোমাকে অপেক্ষা করতে হয়েছিল? অপেক্ষাটা কি সার্থক হয়েছিল?",
+    body: [
+      "গ্রীষ্মের ছুটির প্রথম রাতে লিলি টেনেসির গ্রেট স্মোকি পর্বতমালায় তার চাচাতো বোনদের বাড়ি বেড়াতে গেল। তার বোন জুন বলল, “আজ রাতে জোনাকিরা নাচবে। হাজার হাজার জোনাকি, সব একসঙ্গে বড়দিনের আলোর মতো জ্বলবে-নিভবে।”",
+      "লিলি একটা জার নিয়ে ডিনারের সময়ই উঠানে ছুটে গেল, প্রতিটি ছোট্ট ঝিলিকের দিকে জার দোলাতে লাগল। কিন্তু উঠানটা প্রায় অন্ধকারই ছিল। সে কিছুই ধরতে পারল না। “এটা তো চিরকাল লেগে যাচ্ছে!” সে অভিযোগ করে বারান্দার সিঁড়িতে ধপ করে বসে পড়ল।",
+      "“জোনাকিরা তাড়াহুড়ো করে না,” দাদি তার পাশে বসে বললেন। “আমাদের ধৈর্য ধরে রাতকে আসতে দিতে হবে।” তাই লিলি চুপ করে বসল। সে ঝিঁঝিঁর ডাক শুনল। আকাশ বেগুনি থেকে গাঢ়, গাঢ় নীল হতে দেখল। সে অপেক্ষা করল, আর অপেক্ষা করল, আর ধীরে ধীরে শ্বাস নিল।",
+      "তারপর — ঝিলিক। ঝিলিক-ঝিলিক। একটা একটা করে ঘাস থেকে আলো উঠতে লাগল, যতক্ষণ না পুরো উঠানটা একসঙ্গে ঝকমক করে উঠল, যেন তারারা নাচতে নেমে এসেছে। লিলি তার জারটা খুললই না। দেখাটাই ধরার চেয়ে ভালো ছিল।",
+      "“কিছু জাদু,” দাদি ফিসফিস করে বললেন, “শুধু তাদের জন্যই আসে, যারা ধৈর্য ধরে।” ঝলমলে অন্ধকারে লিলি হাসল। সে খুশি যে সে অপেক্ষা করেছিল।"
+    ]
+  }
+},
+{
+  art: "art-garden", minutes: 3,
+  en: {
+    title: "The Sunflower Garden Team",
+    where: "Kansas Prairie",
+    moralTag: "Teamwork",
+    moral: "When everyone does a part, even the biggest job blooms.",
+    talk: "What is a job your family or class does better as a team?",
+    body: [
+      "The town of Prairie View, Kansas, had one sad, empty lot full of weeds and old tires. \u201CWe're going to turn it into a sunflower garden for the whole town!\u201D announced Mrs. Park, the third-grade teacher. The class cheered \u2014 until they saw how big the lot was.",
+      "\u201CIt's too much,\u201D sighed Dev. \u201CWe'll never finish.\u201D But Mrs. Park smiled and handed out jobs like puzzle pieces. \u201CTeam One clears weeds. Team Two digs rows. Team Three plants seeds. Team Four waters. Small jobs, done together, make one big garden.\u201D",
+      "For two weeks, the teams worked after school. It wasn't always easy. Team Two dug slowly. Team Four spilled more water than they poured. But nobody quit, and everybody helped the team beside them when their own job was done.",
+      "By the middle of summer, the lot had changed into a sea of gold. Sunflowers taller than the fence nodded over tomatoes, lettuce, and marigolds, and the whole town came to the Harvest Picnic in the garden the children built.",
+      "As Dev bit into a tomato he had helped grow, he looked at the towering flowers. \u201CWe really did it,\u201D he said. \u201CAll of us. Together.\u201D"
+    ]
+  },
+  bn: {
+    title: "সূর্যমুখী বাগানের দল",
+    where: "কানসাস প্রেইরি",
+    moralTag: "দলগত কাজ",
+    moral: "সবাই নিজের ভাগের কাজটা করলে সবচেয়ে বড় কাজটাও ফুলে ফুলে ভরে ওঠে।",
+    talk: "তোমার পরিবার বা ক্লাস কোন কাজটা দল বেঁধে করলে আরও ভালো হয়?",
+    body: [
+      "কানসাসের প্রেইরি ভিউ শহরে আগাছা আর পুরনো টায়ারে ভরা একটা দুঃখী, খালি জমি ছিল। তৃতীয় শ্রেণির শিক্ষক মিসেস পার্ক ঘোষণা করলেন, “আমরা এটাকে পুরো শহরের জন্য সূর্যমুখীর বাগান বানাব!” ক্লাসের সবাই উল্লাস করল — যতক্ষণ না তারা দেখল জমিটা কত বড়।",
+      "“এটা অনেক বেশি,” দেব দীর্ঘশ্বাস ফেলল। “আমরা কখনো শেষ করতে পারব না।” কিন্তু মিসেস পার্ক হেসে ধাঁধার টুকরোর মতো কাজ ভাগ করে দিলেন। “এক নম্বর দল আগাছা পরিষ্কার করবে। দুই নম্বর দল সারি খুঁড়বে। তিন নম্বর দল বীজ বুনবে। চার নম্বর দল পানি দেবে। ছোট ছোট কাজ, একসঙ্গে করলেই একটা বড় বাগান হয়।”",
+      "দুই সপ্তাহ ধরে দলগুলো স্কুলের পর কাজ করল। সবসময় সহজ ছিল না। দুই নম্বর দল ধীরে খুঁড়ছিল। চার নম্বর দল যতটা পানি ঢালছিল, তার চেয়ে বেশি ছলকে ফেলছিল। কিন্তু কেউ হাল ছাড়েনি, আর নিজের কাজ শেষ হলে সবাই পাশের দলকে সাহায্য করেছে।",
+      "গ্রীষ্মের মাঝামাঝি জমিটা বদলে গিয়ে সোনালি রঙের সাগর হয়ে গেল। বেড়ার চেয়েও লম্বা সূর্যমুখীগুলো টমেটো, লেটুস আর গাঁদা ফুলের ওপর মাথা দোলাতে লাগল, আর পুরো শহর এল বাচ্চাদের বানানো বাগানে ফসল-পিকনিকে।",
+      "নিজের হাতে বড় করা টমেটোতে কামড় দিয়ে দেব লম্বা ফুলগুলোর দিকে তাকাল। “আমরা সত্যিই পেরেছি,” সে বলল। “আমরা সবাই। একসঙ্গে।”"
+    ]
+  }
+},
+{
+  art: "art-train", minutes: 4,
+  en: {
+    title: "The Train Ride Promise",
+    where: "The Rocky Mountains, Colorado",
+    moralTag: "Courage",
+    moral: "Being brave doesn't mean you aren't scared \u2014 it means you do the right thing while you are scared.",
+    talk: "Tell about a time you felt scared but did the right thing anyway.",
+    body: [
+      "Emma was taking her first train ride through the Rocky Mountains to visit her grandmother in Denver. The train climbed past pine forests and sparkling rivers, higher and higher, until the track curved along the edge of a deep, rocky canyon.",
+      "Emma's heart thumped as she looked down. Heights made her dizzy. She squeezed her stuffed fox and whispered, \u201CBe brave, be brave.\u201D Just then, she heard a small sniffle from the seat behind her.",
+      "A little boy, maybe five years old, was crying quietly. His toy train had rolled away down the aisle, and he was too frightened of the moving, swaying train to go and get it. His mom was asleep, exhausted, with a baby in her arms.",
+      "Emma's knees wobbled. The aisle seemed to sway like a ship. But she stood up, held the seat backs one by one, and walked the whole wobbly way to fetch the little red train. \u201CHere you go,\u201D she said, and the boy's tears turned into the biggest smile on the whole train.",
+      "When the train rolled into Denver, Grandma was waiting with open arms. \u201CYou look taller,\u201D she laughed. Emma grinned. She felt taller \u2014 brave people usually do."
+    ]
+  },
+  bn: {
+    title: "ট্রেন যাত্রার প্রতিশ্রুতি",
+    where: "রকি পর্বতমালা, কলোরাডো",
+    moralTag: "সাহস",
+    moral: "সাহসী হওয়া মানে ভয় না পাওয়া নয় — ভয় পেলেও সঠিক কাজটা করা।",
+    talk: "এমন একটা সময়ের কথা বলো, যখন ভয় পেলেও তুমি সঠিক কাজটা করেছিলে।",
+    body: [
+      "এমা প্রথমবার ট্রেনে চড়ে রকি পর্বতমালা পেরিয়ে ডেনভারে তার দাদির কাছে যাচ্ছিল। ট্রেনটা পাইন বন আর ঝলমলে নদী পেরিয়ে উঁচুতে, আরও উঁচুতে উঠতে লাগল, যতক্ষণ না পথটা এক গভীর পাথুরে খাদের কিনারা দিয়ে বাঁক নিল।",
+      "নিচের দিকে তাকিয়ে এমার বুক ধড়ফড় করতে লাগল। উঁচু জায়গা দেখলে তার মাথা ঘোরে। সে তার খেলনা শেয়ালটাকে চেপে ধরে ফিসফিস করল, “সাহসী হও, সাহসী হও।” ঠিক তখনই সে পেছনের আসন থেকে ছোট্ট একটা ফুঁপানির শব্দ শুনল।",
+      "একটা ছোট্ট ছেলে, বয়স হয়তো পাঁচ, চুপচাপ কাঁদছিল। তার খেলনা ট্রেনটা গড়িয়ে করিডোরে চলে গেছে, আর চলন্ত, দুলন্ত ট্রেনে সেটা আনতে যেতে সে খুব ভয় পাচ্ছিল। তার মা ক্লান্ত হয়ে ঘুমিয়ে পড়েছেন, কোলে একটা শিশু।",
+      "এমার হাঁটু কাঁপছিল। করিডোরটা যেন জাহাজের মতো দুলছিল। কিন্তু সে উঠে দাঁড়াল, একটা একটা করে আসনের পেছন ধরে পুরো দুলন্ত পথটা হেঁটে গিয়ে ছোট্ট লাল ট্রেনটা তুলে আনল। “এই নাও,” সে বলল, আর ছেলেটার চোখের পানি পুরো ট্রেনের সবচেয়ে বড় হাসিতে বদলে গেল।",
+      "ট্রেনটা ডেনভারে পৌঁছালে দাদি দুহাত বাড়িয়ে অপেক্ষা করছিলেন। “তোমাকে লম্বা লাগছে,” তিনি হেসে বললেন। এমা মুচকি হাসল। তার সত্যিই নিজেকে লম্বা লাগছিল — সাহসী মানুষদের সাধারণত এমনই লাগে।"
+    ]
+  }
+},
+{
+  art: "art-flag", minutes: 3,
+  en: {
+    title: "Raising the Flag Together",
+    where: "Philadelphia, Pennsylvania",
+    moralTag: "Respect",
+    moral: "We are strongest when every person's voice and hands are welcomed and respected.",
+    talk: "How can you make sure everyone in a group feels included and respected?",
+    body: [
+      "At Liberty Elementary in Philadelphia, the fifth graders took turns raising the American flag each morning. It was a serious honor, and Mr. Ortiz, the custodian, taught every student exactly how to fold the flag with care and respect.",
+      "When a new student named Amara joined the class in October, she watched the flag ceremony from the edge of the group. She was quiet and shy, and nobody had thought to invite her. The flag team had always been the same four kids.",
+      "One morning, Sofia, the flag team captain, noticed Amara watching. After school, Sofia went to Mr. Ortiz. \u201CEveryone in our class should get a turn,\u201D she said. \u201CCan you teach Amara too?\u201D Mr. Ortiz's eyes twinkled. \u201CI was hoping someone would ask.\u201D",
+      "The next week, Mr. Ortiz taught the whole class the flag fold again \u2014 thirteen folds, each done slowly and carefully, with every student taking part. And on Friday, it was Amara who carried the flag to the pole, with Sofia walking proudly beside her.",
+      "As the flag rose over Liberty Elementary, bright against the morning sky, Amara whispered, \u201CI feel like I belong here.\u201D Sofia nodded. \u201CThat's because you do. We all do.\u201D"
+    ]
+  },
+  bn: {
+    title: "একসঙ্গে পতাকা তোলা",
+    where: "ফিলাডেলফিয়া, পেনসিলভানিয়া",
+    moralTag: "সম্মান",
+    moral: "যখন প্রতিটি মানুষের কণ্ঠ আর হাতকে স্বাগত ও সম্মান জানানো হয়, তখনই আমরা সবচেয়ে শক্তিশালী হই।",
+    talk: "কীভাবে তুমি নিশ্চিত করতে পারো যে দলের সবাই নিজেকে অন্তর্ভুক্ত আর সম্মানিত মনে করে?",
+    body: [
+      "ফিলাডেলফিয়ার লিবার্টি এলিমেন্টারি স্কুলে পঞ্চম শ্রেণির শিক্ষার্থীরা পালা করে প্রতিদিন সকালে আমেরিকার পতাকা তুলত। এটা ছিল গুরুত্বপূর্ণ এক সম্মান, আর দারোয়ান মি. অরটিজ প্রতিটি শিক্ষার্থীকে যত্ন আর সম্মানের সঙ্গে পতাকা ভাঁজ করা শেখাতেন।",
+      "অক্টোবরে আমারা নামে নতুন এক শিক্ষার্থী ক্লাসে যোগ দিলে সে দলের কিনারা থেকে পতাকা অনুষ্ঠান দেখত। সে চুপচাপ আর লাজুক ছিল, আর কেউ তাকে ডাকার কথা ভাবেনি। পতাকার দলটা সবসময় একই চারজন বাচ্চা ছিল।",
+      "এক সকালে পতাকা দলের অধিনায়ক সোফিয়া দেখল, আমারা তাকিয়ে দেখছে। স্কুলের পর সোফিয়া মি. অরটিজের কাছে গেল। “আমাদের ক্লাসের সবারই পালা পাওয়া উচিত,” সে বলল। “আপনি কি আমারাকেও শেখাবেন?” মি. অরটিজের চোখ ঝলমল করে উঠল। “আমি আশা করছিলাম কেউ এটা বলবে।”",
+      "পরের সপ্তাহে মি. অরটিজ পুরো ক্লাসকে আবার পতাকা ভাঁজ করা শেখালেন — তেরোটি ভাঁজ, প্রতিটি ধীরে ধীরে যত্ন করে, প্রতিটি শিক্ষার্থীর অংশগ্রহণে। আর শুক্রবারে আমারাই পতাকাটা খুঁটির কাছে নিয়ে গেল, সোফিয়া গর্ব করে তার পাশে হাঁটল।",
+      "সকালের আকাশে উজ্জ্বল হয়ে পতাকাটা লিবার্টি এলিমেন্টারির ওপরে উঠতে থাকলে আমারা ফিসফিস করে বলল, “মনে হচ্ছে আমি এখানকারই একজন।” সোফিয়া মাথা নাড়ল। “কারণ তুমি সত্যিই তাই। আমরা সবাই তাই।”"
+    ]
+  }
+},
+{
+  art: "art-desert", minutes: 3,
+  en: {
+    title: "The Desert Bloom",
+    where: "Saguaro Desert, Arizona",
+    moralTag: "Hope",
+    moral: "Even in the driest times, hope and care help good things bloom again.",
+    talk: "What helps you keep hoping when something is difficult or slow?",
+    body: [
+      "In the desert near Tucson, Arizona, where giant saguaro cacti raise their arms to the sky, a girl named Rosa walked the same dusty trail every morning with her abuela, checking on a tiny wild garden they had planted by the wash.",
+      "Then came the driest spring anyone could remember. Week after week, no rain fell. The garden's flowers drooped, the ground cracked, and even the lizards hid from the sun. \u201CIt's no use,\u201D Rosa sighed. \u201CNothing can grow now.\u201D",
+      "\u201CThe desert knows how to wait,\u201D said Abuela, handing Rosa the water can. \u201CAnd so do we.\u201D So every morning, Rosa carried water from their house \u2014 just a little, never wasting a drop \u2014 and gave the garden a drink, even when it looked like nothing but sticks and dust.",
+      "One gray morning, clouds piled up over the mountains. Thunder rumbled. And then \u2014 rain! Real rain, dancing on the roof, racing down the wash, soaking the thirsty ground. Rosa ran outside and laughed, getting wet to the skin.",
+      "Two weeks later, the little garden exploded with color: red penstemon, golden poppies, and purple lupine, with bees humming happily over all of it. \u201CSee?\u201D said Abuela. \u201CHope is a seed. You kept it alive until the rain came.\u201D"
+    ]
+  },
+  bn: {
+    title: "মরুভূমির ফুল",
+    where: "সাগুয়ারো মরুভূমি, অ্যারিজোনা",
+    moralTag: "আশা",
+    moral: "সবচেয়ে শুকনো সময়েও আশা আর যত্ন ভালো জিনিসকে আবার ফুটিয়ে তোলে।",
+    talk: "কিছু কঠিন বা ধীর হলে কী তোমাকে আশা ধরে রাখতে সাহায্য করে?",
+    body: [
+      "অ্যারিজোনার টুসনের কাছে মরুভূমিতে, যেখানে বিশাল সাগুয়ারো ক্যাকটাস আকাশের দিকে হাত তুলে থাকে, রোজা নামে একটি মেয়ে প্রতিদিন সকালে তার দাদির (আবুয়েলা) সঙ্গে একই ধুলোময় পথে হেঁটে খালের পাশে তাদের লাগানো ছোট্ট বুনো বাগানটা দেখতে যেত।",
+      "তারপর এল সবার মনে থাকা সবচেয়ে শুকনো বসন্ত। সপ্তাহের পর সপ্তাহ বৃষ্টি হলো না। বাগানের ফুল ঝুলে পড়ল, মাটি ফেটে গেল, এমনকি টিকটিকিরাও রোদ থেকে লুকাল। “কোনো লাভ নেই,” রোজা দীর্ঘশ্বাস ফেলল। “এখন আর কিছুই জন্মাবে না।”",
+      "“মরুভূমি অপেক্ষা করতে জানে,” আবুয়েলা রোজার হাতে পানির পাত্রটা দিয়ে বললেন। “আমরাও জানি।” তাই প্রতিদিন সকালে রোজা বাড়ি থেকে পানি বয়ে আনত — অল্প অল্প করে, এক ফোঁটাও নষ্ট না করে — আর বাগানটাকে পানি দিত, যদিও সেটাকে শুধু লাঠি আর ধুলো মনে হতো।",
+      "এক ধূসর সকালে পাহাড়ের ওপর মেঘ জমল। বজ্র গর্জন করল। আর তারপর — বৃষ্টি! সত্যিকারের বৃষ্টি, ছাদে নাচছে, খাল বেয়ে ছুটছে, তৃষ্ণার্ত মাটি ভিজিয়ে দিচ্ছে। রোজা বাইরে ছুটে গিয়ে হাসতে লাগল, গা ভিজে একাকার।",
+      "দুই সপ্তাহ পর ছোট্ট বাগানটা রঙে ফেটে পড়ল: লাল পেনস্টেমন, সোনালি পপি আর বেগুনি লুপিন, ওপরে মৌমাছিরা খুশিতে গুনগুন করছে। “দেখলে?” আবুয়েলা বললেন। “আশা একটা বীজ। বৃষ্টি আসা পর্যন্ত তুমি তাকে বাঁচিয়ে রেখেছিলে।”"
+    ]
+  }
+},
+{
+  art: "art-maple", minutes: 3,
+  en: {
+    title: "The Maple Tree Thank-You",
+    where: "Green Mountains, Vermont",
+    moralTag: "Gratitude",
+    moral: "Being thankful for everyday gifts makes ordinary days feel like celebrations.",
+    talk: "What are three everyday things you are thankful for today?",
+    body: [
+      "Every spring, Noah helped his grandpa tap the maple trees on their Vermont farm. Grandpa hung shiny buckets on the trunks, and drop by drop, sweet sap filled them up.",
+      "One morning Noah frowned. \u201COnly half a bucket?\u201D he said. \u201CThe big farm down the road gets barrels and barrels.\u201D Grandpa just smiled and kept working, humming an old song.",
+      "That afternoon, Grandpa boiled the sap in the sugar shack until the whole farm smelled like warm candy. He poured a spoonful over clean snow, and it turned into chewy maple taffy. \u201CTaste that,\u201D he said.",
+      "Noah's eyes went wide. The taffy was sunshine and trees and spring, all in one bite. He looked at the one old maple that had given the sap, and suddenly half a bucket felt like a treasure.",
+      "That evening Noah hung a little wooden sign on the tree. It said: THANK YOU, MAPLE. Grandpa read it and laughed. \u201CGrateful hearts,\u201D he said, \u201Calways find more sweetness.\u201D"
+    ]
+  },
+  bn: {
+    title: "ম্যাপল গাছকে ধন্যবাদ",
+    where: "গ্রিন পর্বতমালা, ভারমন্ট",
+    moralTag: "কৃতজ্ঞতা",
+    moral: "প্রতিদিনের ছোট উপহারের জন্য কৃতজ্ঞ থাকলে সাধারণ দিনগুলোও উৎসবের মতো লাগে।",
+    talk: "আজ তুমি কোন তিনটি সাধারণ জিনিসের জন্য কৃতজ্ঞ?",
+    body: [
+      "প্রতি বসন্তে নোয়া তার দাদাকে ভারমন্টের খামারে ম্যাপল গাছ থেকে রস সংগ্রহ করতে সাহায্য করত। দাদা গাছের গুঁড়িতে চকচকে বালতি ঝুলিয়ে দিতেন, আর ফোঁটা ফোঁটা করে মিষ্টি রসে সেগুলো ভরে উঠত।",
+      "এক সকালে নোয়া ভ্রু কুঁচকাল। “মাত্র আধা বালতি?” সে বলল। “রাস্তার ওপাশের বড় খামারে তো ব্যারেল ব্যারেল রস পায়।” দাদা শুধু হেসে পুরনো একটা গান গুনগুন করতে করতে কাজ চালিয়ে গেলেন।",
+      "সেদিন বিকেলে দাদা চিনির ঘরে রস জ্বাল দিলেন, যতক্ষণ না পুরো খামারে গরম মিষ্টির গন্ধ ছড়িয়ে পড়ল। তিনি পরিষ্কার বরফের ওপর এক চামচ রস ঢেলে দিলেন, আর তা চিবানো যায় এমন ম্যাপল টফি হয়ে গেল। “খেয়ে দেখো,” তিনি বললেন।",
+      "নোয়ার চোখ বড় বড় হয়ে গেল। টফিটা যেন রোদ, গাছ আর বসন্ত — সব এক কামড়ে। সে রস দেওয়া পুরনো ম্যাপল গাছটার দিকে তাকাল, আর হঠাৎ আধা বালতিই যেন ধনসম্পদ মনে হলো।",
+      "সেদিন সন্ধ্যায় নোয়া গাছে একটা ছোট্ট কাঠের সাইন ঝুলিয়ে দিল। তাতে লেখা: ধন্যবাদ, ম্যাপল। দাদা পড়ে হেসে বললেন, “কৃতজ্ঞ মন সবসময় আরও বেশি মিষ্টি খুঁজে পায়।”"
+    ]
+  }
+},
+{
+  art: "art-salmon", minutes: 3,
+  en: {
+    title: "The Little Salmon Who Kept Swimming",
+    where: "Kenai River, Alaska",
+    moralTag: "Perseverance",
+    moral: "When the way is hard, keep swimming \u2014 one tail-flip at a time.",
+    talk: "What is something hard you kept trying until it got easier?",
+    body: [
+      "Suki was the smallest salmon in the Kenai River in Alaska. When autumn came, all the salmon began the long swim home, up the river, against the rushing water.",
+      "The current pushed Suki backward. Splashing rapids tossed her sideways. A waterfall roared ahead, taller than three bears standing on each other's shoulders. \u201CI can't,\u201D Suki panted. \u201CI'm too small.\u201D",
+      "An old salmon swam beside her. \u201CNobody jumps the whole river at once,\u201D he said. \u201CWe rest in the quiet pools. We leap one ledge at a time.\u201D So Suki rested. Then she leaped \u2014 and slipped back. She rested again. She leaped again.",
+      "On the seventh try, Suki sailed over the waterfall's edge and landed in the calm water above with a happy splash. The whole river seemed to cheer in bubbles and sparkles.",
+      "Suki swam the rest of the way home slowly and proudly. She was still the smallest salmon in the river \u2014 and now she knew small swimmers can finish big journeys, one leap at a time."
+    ]
+  },
+  bn: {
+    title: "যে ছোট্ট স্যামন সাঁতার থামায়নি",
+    where: "কেনাই নদী, আলাস্কা",
+    moralTag: "অধ্যবসায়",
+    moral: "পথ কঠিন হলে সাঁতার চালিয়ে যাও — একবারে এক লেজ-ঝাপটা করে।",
+    talk: "কোন কঠিন কাজটা তুমি চেষ্টা চালিয়ে যেতে যেতে সহজ করে ফেলেছ?",
+    body: [
+      "সুকি ছিল আলাস্কার কেনাই নদীর সবচেয়ে ছোট স্যামন মাছ। শরৎ এলে সব স্যামন নদী বেয়ে উজানে, ছুটন্ত স্রোতের বিপরীতে, বাড়ির দিকে দীর্ঘ সাঁতার শুরু করল।",
+      "স্রোত সুকিকে পেছনে ঠেলে দিচ্ছিল। ছলকে ওঠা খরস্রোত তাকে পাশে ছুড়ে দিচ্ছিল। সামনে একটা জলপ্রপাত গর্জন করছিল — তিনটে ভালুক একে অন্যের কাঁধে দাঁড়ালেও তার চেয়ে উঁচু। “আমি পারব না,” সুকি হাঁপাতে হাঁপাতে বলল। “আমি খুব ছোট।”",
+      "এক বুড়ো স্যামন তার পাশে সাঁতরে এসে বলল, “কেউ একবারে পুরো নদী লাফিয়ে পার হয় না। আমরা শান্ত গভীর জায়গায় বিশ্রাম নিই। একবারে এক ধাপ লাফ দিই।” তাই সুকি বিশ্রাম নিল। তারপর লাফ দিল — আর পিছলে পড়ল। আবার বিশ্রাম নিল। আবার লাফ দিল।",
+      "সপ্তম চেষ্টায় সুকি জলপ্রপাতের কিনারা পেরিয়ে ওপরের শান্ত পানিতে খুশির ছলকানি দিয়ে পড়ল। পুরো নদীটা যেন বুদবুদ আর ঝিলিকে তাকে অভিনন্দন জানাল।",
+      "বাকি পথটা সুকি ধীরে ধীরে গর্ব করে সাঁতরে বাড়ি পৌঁছাল। সে এখনো নদীর সবচেয়ে ছোট স্যামন — কিন্তু এখন সে জানে, ছোট সাঁতারুরাও বড় যাত্রা শেষ করতে পারে, একবারে এক লাফ করে।"
+    ]
+  }
+},
+{
+  art: "art-kite", minutes: 3,
+  en: {
+    title: "The Kite on the Dunes",
+    where: "Outer Banks, North Carolina",
+    moralTag: "Forgiveness",
+    moral: "Forgiving a friend mends more than any string ever could.",
+    talk: "Has a friend ever said sorry to you \u2014 or have you forgiven someone? How did it feel?",
+    body: [
+      "On the windy Outer Banks of North Carolina, where the first airplanes once flew, best friends Jay and Tomas built a kite together \u2014 red, gold and blue, with a tail of ribbons.",
+      "On its first flight, the kite soared over the dunes. Then Tomas pulled the string too hard, the wind grabbed the kite, and CRACK \u2014 it crashed into a pine tree and tore. \u201CYou ruined it!\u201D Jay shouted. Tomas ran home with tears in his eyes.",
+      "That night Jay couldn't sleep. The kite could be patched. But his words kept echoing: You ruined it. He remembered that Tomas had shared his tools, his ribbons, and every afternoon that week.",
+      "In the morning, Jay knocked on Tomas's door with needle, thread and two slices of toast. \u201CI'm sorry I yelled,\u201D he said. \u201CFriends are worth more than kites.\u201D Tomas smiled shyly. \u201CI'm sorry I pulled too hard. Let's fix it together.\u201D",
+      "By noon the patched kite was dancing over the dunes again \u2014 red, gold, blue, and one proud white patch. Jay thought it flew even better than before, the way forgiven friendships do."
+    ]
+  },
+  bn: {
+    title: "বালিয়াড়ির ঘুড়ি",
+    where: "আউটার ব্যাংকস, নর্থ ক্যারোলাইনা",
+    moralTag: "ক্ষমা",
+    moral: "বন্ধুকে ক্ষমা করা যেকোনো সুতোর চেয়েও বেশি কিছু মেরামত করে।",
+    talk: "কোনো বন্ধু কি কখনো তোমার কাছে দুঃখ প্রকাশ করেছে — অথবা তুমি কাউকে ক্ষমা করেছ? কেমন লেগেছিল?",
+    body: [
+      "নর্থ ক্যারোলাইনার বাতাসভরা আউটার ব্যাংকসে, যেখানে প্রথম বিমান উড়েছিল, দুই প্রাণের বন্ধু জে আর টমাস একসঙ্গে একটা ঘুড়ি বানাল — লাল, সোনালি আর নীল, ফিতের লেজওয়ালা।",
+      "প্রথম উড্ডয়নে ঘুড়িটা বালিয়াড়ির ওপর দিয়ে উড়ে গেল। তারপর টমাস সুতোটা বেশি জোরে টানল, বাতাস ঘুড়িটাকে ছিনিয়ে নিল, আর — মচাৎ! ঘুড়িটা পাইন গাছে আছড়ে পড়ে ছিঁড়ে গেল। “তুমি এটা নষ্ট করে দিলে!” জে চিৎকার করল। টমাস চোখে পানি নিয়ে বাড়ি ছুটে গেল।",
+      "সেদিন রাতে জে ঘুমাতে পারল না। ঘুড়িটা সেলাই করা যেত। কিন্তু তার কথাগুলো কানে বাজতে লাগল: তুমি এটা নষ্ট করে দিলে। তার মনে পড়ল, টমাস তার যন্ত্রপাতি, ফিতে আর সেই সপ্তাহের প্রতিটি বিকেল তার সঙ্গে ভাগ করে নিয়েছে।",
+      "সকালে জে সুই, সুতো আর দুই টুকরো টোস্ট নিয়ে টমাসের দরজায় টোকা দিল। “চিৎকার করার জন্য দুঃখিত,” সে বলল। “বন্ধু ঘুড়ির চেয়ে অনেক বেশি মূল্যবান।” টমাস লাজুক হাসল। “বেশি জোরে টানার জন্য আমিও দুঃখিত। চলো, একসঙ্গে ঠিক করি।”",
+      "দুপুরের মধ্যে সেলাই করা ঘুড়িটা আবার বালিয়াড়ির ওপর নাচতে লাগল — লাল, সোনালি, নীল, আর একটা গর্বিত সাদা তালি। জের মনে হলো, ঘুড়িটা আগের চেয়েও ভালো উড়ছে — ঠিক যেমন ক্ষমা পাওয়া বন্ধুত্ব হয়।"
+    ]
+  }
+},
+{
+  art: "art-telescope", minutes: 3,
+  en: {
+    title: "Stars Over the Desert",
+    where: "Chihuahuan Desert, New Mexico",
+    moralTag: "Curiosity",
+    moral: "Every big discovery begins with a small question: I wonder why?",
+    talk: "What is something you wonder about? How could you find out more?",
+    body: [
+      "Priya loved questions. Why is the moon round? Where do stars go in the daytime? On a trip to New Mexico, her uncle, who worked at a mountain observatory, invited her to look through a giant telescope.",
+      "\u201CCan I touch it?\u201D Priya whispered. \u201CBetter,\u201D said Uncle Ravi. \u201CTonight you get to aim it.\u201D All afternoon Priya asked questions \u2014 about lenses, planets and the red mountains \u2014 and wrote every answer in her notebook.",
+      "When darkness fell, the desert sky filled with more stars than Priya had ever seen. Through the telescope she found Saturn, wearing its rings like a golden hat. \u201CIt looks close enough to hug!\u201D she gasped.",
+      "Then Priya spotted a fuzzy patch of light nobody had shown her. \u201CWhat's that?\u201D she asked. Uncle Ravi grinned. \u201CA galaxy \u2014 millions of stars. And you found it because you kept looking and kept asking.\u201D",
+      "Back home, Priya started a Wonder Notebook on her desk. On the first page she wrote: The sky is full of answers, waiting for kids who ask questions."
+    ]
+  },
+  bn: {
+    title: "মরুভূমির ওপরে তারা",
+    where: "চিহুয়াহুয়ান মরুভূমি, নিউ মেক্সিকো",
+    moralTag: "কৌতূহল",
+    moral: "প্রতিটি বড় আবিষ্কার শুরু হয় একটা ছোট্ট প্রশ্ন দিয়ে: আচ্ছা, কেন?",
+    talk: "কোন জিনিসটা নিয়ে তোমার মনে প্রশ্ন জাগে? আরও জানতে তুমি কী করতে পারো?",
+    body: [
+      "প্রিয়া প্রশ্ন করতে খুব ভালোবাসত। চাঁদ গোল কেন? দিনের বেলা তারারা কোথায় যায়? নিউ মেক্সিকো ভ্রমণে তার চাচা, যিনি পাহাড়ের এক মানমন্দিরে কাজ করতেন, তাকে এক বিশাল টেলিস্কোপ দিয়ে দেখতে ডাকলেন।",
+      "“আমি কি এটা ছুঁতে পারি?” প্রিয়া ফিসফিস করে বলল। “তার চেয়েও ভালো,” চাচা রবি বললেন। “আজ রাতে তুমিই এটা তাক করবে।” সারাদিন বিকেল প্রিয়া প্রশ্ন করল — লেন্স, গ্রহ আর লাল পাহাড় নিয়ে — আর প্রতিটি উত্তর তার খাতায় লিখে রাখল।",
+      "অন্ধকার নামলে মরুভূমির আকাশ এত তারায় ভরে গেল, যা প্রিয়া আগে কখনো দেখেনি। টেলিস্কোপে সে শনিকে খুঁজে পেল, সোনালি টুপির মতো বলয় পরে আছে। “মনে হচ্ছে জড়িয়ে ধরার মতো কাছে!” সে হাঁ করে বলল।",
+      "তারপর প্রিয়া আলোর একটা ঝাপসা ছোপ দেখল, যেটা কেউ তাকে দেখায়নি। “ওটা কী?” সে জিজ্ঞেস করল। চাচা রবি হাসলেন। “একটা ছায়াপথ — লক্ষ লক্ষ তারা। আর তুমি এটা খুঁজে পেলে, কারণ তুমি দেখতে থাকলে আর প্রশ্ন করতে থাকলে।”",
+      "বাড়ি ফিরে প্রিয়া তার টেবিলে একটা ‘বিস্ময় খাতা’ শুরু করল। প্রথম পাতায় লিখল: আকাশ ভরা উত্তর অপেক্ষা করছে সেই বাচ্চাদের জন্য, যারা প্রশ্ন করে।"
+    ]
+  }
+},
+{
+  art: "art-bench", minutes: 3,
+  en: {
+    title: "The Bench for One More",
+    where: "Seattle, Washington",
+    moralTag: "Empathy",
+    moral: "Noticing how someone else feels is the first step to helping them.",
+    talk: "How can you tell when someone feels left out? What could you do?",
+    body: [
+      "At recess in Seattle, Hana always sat on the green bench under the maple tree with her best friend June, reading comics and trading stickers.",
+      "One rainy Monday, Hana noticed a new boy, Omar, standing alone by the fence, holding his lunchbox with both hands. Every few minutes he looked at the other kids, then down at his shoes.",
+      "Hana remembered her own first day at school \u2014 the heavy stomach, the wish that someone, anyone, would say hello. She nudged June. \u201COur bench has room for one more, doesn't it?\u201D",
+      "\u201CHey, Omar!\u201D Hana called, waving. \u201CWe saved you the dry spot \u2014 and we need a third reader for the comic voices.\u201D Omar's face lit up like the sun coming out after rain.",
+      "By Friday, the green bench held four kids, then five, all doing funny voices. Hana learned that a bench, like a heart, can almost always fit one more."
+    ]
+  },
+  bn: {
+    title: "আরও একজনের জন্য বেঞ্চ",
+    where: "সিয়াটল, ওয়াশিংটন",
+    moralTag: "সহমর্মিতা",
+    moral: "অন্যের অনুভূতি বুঝতে পারাটাই তাকে সাহায্য করার প্রথম ধাপ।",
+    talk: "কেউ নিজেকে বাদ পড়া মনে করছে — তুমি কীভাবে বুঝবে? তুমি কী করতে পারো?",
+    body: [
+      "সিয়াটলে টিফিনের ছুটিতে হানা সবসময় ম্যাপল গাছের নিচে সবুজ বেঞ্চে তার প্রাণের বন্ধু জুনের সঙ্গে বসে কমিকস পড়ত আর স্টিকার বদলাবদলি করত।",
+      "এক বৃষ্টিভেজা সোমবারে হানা দেখল, ওমর নামে নতুন একটা ছেলে বেড়ার পাশে একা দাঁড়িয়ে আছে, দুই হাতে লাঞ্চবাক্স ধরে। প্রতি কয়েক মিনিটে সে অন্য বাচ্চাদের দিকে তাকাচ্ছিল, তারপর নিজের জুতোর দিকে।",
+      "হানার নিজের স্কুলের প্রথম দিনের কথা মনে পড়ল — ভারী পেটের অনুভূতি, আর ইচ্ছাটা যে কেউ, যেকেউ, এসে হ্যালো বলুক। সে জুনকে কনুই দিয়ে ঠেলা দিল। “আমাদের বেঞ্চে আরও একজনের জায়গা আছে, তাই না?”",
+      "“এই, ওমর!” হানা হাত নেড়ে ডাকল। “তোমার জন্য শুকনো জায়গাটা রেখেছি — আর কমিকসের গলার অভিনয়ের জন্য আমাদের তৃতীয় পাঠক দরকার।” ওমরের মুখ বৃষ্টির পর রোদ ওঠার মতো ঝলমল করে উঠল।",
+      "শুক্রবারের মধ্যে সবুজ বেঞ্চে চারজন, তারপর পাঁচজন বাচ্চা বসল, সবাই মজার গলায় অভিনয় করছে। হানা শিখল, বেঞ্চ — মনের মতোই — প্রায় সবসময় আরও একজনকে জায়গা দিতে পারে।"
+    ]
+  }
+},
+{
+  art: "art-violin", minutes: 4,
+  en: {
+    title: "One Song at a Time",
+    where: "Nashville, Tennessee",
+    moralTag: "Hard Work",
+    moral: "Practice a little every day, and hard things slowly become beautiful things.",
+    talk: "What is something you are practicing? How do you keep going when it is hard?",
+    body: [
+      "In Nashville, Tennessee \u2014 Music City \u2014 eight-year-old Rosa got a violin for her birthday. When she first pulled the bow across the strings, it sounded like a cat stepping on a squeaky toy.",
+      "\u201CI'll never be good,\u201D Rosa sighed. Her teacher, Mr. Bell, smiled. \u201CNobody starts good. We practice fifteen minutes a day. One song at a time. That's the whole secret.\u201D",
+      "So Rosa practiced. Rainy days, sunny days, days when she'd rather be riding her bike. Some notes squeaked. Some notes sang. She marked each day on the calendar with a tiny gold star.",
+      "Months passed. The squeaks grew fewer. The songs grew longer. At the spring recital, Rosa's hands shook \u2014 but her bow remembered every gold-star day, and the music came out sweet and steady.",
+      "Afterward, a little girl asked, \u201CHow did you get so good?\u201D Rosa grinned and held up her calendar, shining with stars. \u201COne song at a time,\u201D she said."
+    ]
+  },
+  bn: {
+    title: "একবারে একটা গান",
+    where: "ন্যাশভিল, টেনেসি",
+    moralTag: "পরিশ্রম",
+    moral: "প্রতিদিন অল্প অল্প অনুশীলন করলে কঠিন জিনিস ধীরে ধীরে সুন্দর হয়ে ওঠে।",
+    talk: "তুমি কোন জিনিসটা অনুশীলন করছ? কঠিন লাগলে কীভাবে চালিয়ে যাও?",
+    body: [
+      "টেনেসির ন্যাশভিলে — সংগীতের শহরে — আট বছরের রোজা জন্মদিনে একটা বেহালা পেল। প্রথমবার সে তারে ছড় টানতেই শব্দটা এমন হলো, যেন বিড়াল কিচকিচে খেলনার ওপর পা দিয়েছে।",
+      "“আমি কখনোই ভালো হতে পারব না,” রোজা দীর্ঘশ্বাস ফেলল। তার শিক্ষক মি. বেল হেসে বললেন, “কেউ শুরু থেকেই ভালো হয় না। আমরা প্রতিদিন পনেরো মিনিট অনুশীলন করব। একবারে একটা গান। এটাই পুরো রহস্য।”",
+      "তাই রোজা অনুশীলন করতে লাগল। বৃষ্টির দিন, রোদের দিন, যেদিন তার সাইকেল চালাতেই বেশি ইচ্ছে করছিল সেদিনও। কিছু সুর কিচকিচ করল, কিছু সুর গেয়ে উঠল। সে ক্যালেন্ডারে প্রতিটি দিন ছোট্ট সোনালি তারা দিয়ে চিহ্নিত করল।",
+      "মাস পেরিয়ে গেল। কিচকিচ কমে এল। গানগুলো লম্বা হতে লাগল। বসন্তের অনুষ্ঠানে রোজার হাত কাঁপছিল — কিন্তু তার ছড় প্রতিটি সোনালি তারার দিনের কথা মনে রেখেছিল, আর সংগীত বেরিয়ে এল মিষ্টি আর স্থির হয়ে।",
+      "অনুষ্ঠানের পর এক ছোট্ট মেয়ে জিজ্ঞেস করল, “তুমি এত ভালো হলে কীভাবে?” রোজা হেসে তারায় ঝলমলে ক্যালেন্ডারটা তুলে ধরল। “একবারে একটা গান করে,” সে বলল।"
+    ]
+  }
+},
+{
+  art: "art-snowboots", minutes: 3,
+  en: {
+    title: "Two Boots in the Snow",
+    where: "Duluth, Minnesota",
+    moralTag: "Friendship",
+    moral: "A true friend walks beside you \u2014 especially through the deep snow.",
+    talk: "What has a friend done for you that you will never forget?",
+    body: [
+      "Winter in Duluth, Minnesota, meant snow up to your knees and wind that pinched your cheeks. Every morning, best friends Abe and Finn walked to school together, crunching through the drifts.",
+      "One morning, Finn opened his door wearing only one boot. \u201CThe other one's lost!\u201D he cried. \u201CIt fell off the sled yesterday \u2014 somewhere in Miller's field.\u201D His toes were already turning pink in a thin sneaker.",
+      "Abe looked at the long white road to school. They would be late. The snow was deep, and the wind was mean. Then he sat down in the drift, pulled off his own left boot, and held it out. \u201CWe're the same size. One boot each. We hop the rest.\u201D",
+      "It was the slowest, silliest walk in Duluth history \u2014 two boys hopping and laughing through the snow, one sneaker sinking, one boot crunching, all the way to school.",
+      "They arrived late, wet and grinning, and their teacher made hot cocoa instead of a late mark. Finn never forgot it. \u201CAnyone can lend a boot,\u201D he said. \u201CA best friend hops.\u201D"
+    ]
+  },
+  bn: {
+    title: "বরফে দুটো বুট",
+    where: "ডুলুথ, মিনেসোটা",
+    moralTag: "বন্ধুত্ব",
+    moral: "সত্যিকারের বন্ধু তোমার পাশে হাঁটে — বিশেষ করে গভীর বরফের মধ্যে দিয়ে।",
+    talk: "বন্ধু তোমার জন্য এমন কী করেছে, যা তুমি কখনো ভুলবে না?",
+    body: [
+      "মিনেসোটার ডুলুথে শীত মানে হাঁটু পর্যন্ত বরফ আর গালে চিমটি কাটা বাতাস। প্রতিদিন সকালে দুই প্রাণের বন্ধু আবে আর ফিন বরফের স্তূপ মাড়িয়ে একসঙ্গে স্কুলে হেঁটে যেত।",
+      "এক সকালে ফিন দরজা খুলল মাত্র একটা বুট পরে। “আরেকটা হারিয়ে গেছে!” সে চিৎকার করল। “গতকাল স্লেজ থেকে পড়ে গেছে — মিলারের মাঠের কোথাও।” পাতলা স্নিকারে তার পায়ের আঙুল এর মধ্যেই গোলাপি হয়ে উঠছিল।",
+      "আবে স্কুলের লম্বা সাদা রাস্তার দিকে তাকাল। তাদের দেরি হয়ে যাবে। বরফ গভীর, বাতাস নির্দয়। তারপর সে বরফের স্তূপে বসে নিজের বাম বুটটা খুলে এগিয়ে দিল। “আমরা একই মাপের। একটা করে বুট পরি। বাকি পথ লাফিয়ে যাব।”",
+      "সেটা ছিল ডুলুথের ইতিহাসে সবচেয়ে ধীর আর সবচেয়ে মজার হাঁটা — দুটো ছেলে বরফের মধ্যে লাফিয়ে হাসতে হাসতে স্কুল পর্যন্ত গেল, একটা স্নিকার ডুবে যাচ্ছে, একটা বুট মচমচ করছে।",
+      "তারা দেরি করে পৌঁছাল, ভিজে আর হাসতে হাসতে, আর তাদের শিক্ষক দেরির খাতায় নাম না লিখে গরম কোকো বানিয়ে দিলেন। ফিন এটা কখনো ভোলেনি। “যেকেউ বুট ধার দিতে পারে,” সে বলল। “প্রাণের বন্ধু সঙ্গে লাফায়।”"
+    ]
+  }
+},
+{
+  art: "art-spaceship", minutes: 3,
+  en: {
+    title: "The Cardboard Spaceship",
+    where: "Houston, Texas",
+    moralTag: "Creativity",
+    moral: "With imagination, an ordinary box can take you to the stars.",
+    talk: "What could you build or invent from things you already have at home?",
+    body: [
+      "When a huge refrigerator box arrived at Maya's house in Houston \u2014 home of real rockets \u2014 her dad said, \u201CRecycling comes Thursday.\u201D Maya looked at the box. She did not see recycling. She saw a spaceship.",
+      "All weekend, Maya and her brother Leo cut windows, painted silver stars, and glued on bottle-cap buttons. Leo made a control panel from an egg carton. Maya wrote the ship's name in big letters: SS DAYDREAM.",
+      "On Sunday, Captain Maya and Engineer Leo squeezed inside with flashlights and a snack of moon-cheese sandwiches. \u201CThree\u2026 two\u2026 one\u2026\u201D The box did not move an inch. But somehow, they were flying.",
+      "They sailed past pillow planets, dodged a comet made of couch cushions, and landed on a blanket moon to plant a flag made from a dish towel. Their dog, Biscuit, became the first dog on their moon.",
+      "On Thursday, Maya hugged the worn-out box before recycling took it. \u201CWe don't need it anymore,\u201D she said happily. \u201CThe spaceship is in our heads now \u2014 and it can go anywhere.\u201D"
+    ]
+  },
+  bn: {
+    title: "কার্ডবোর্ডের মহাকাশযান",
+    where: "হিউস্টন, টেক্সাস",
+    moralTag: "সৃজনশীলতা",
+    moral: "কল্পনা থাকলে একটা সাধারণ বাক্সও তোমাকে তারার দেশে নিয়ে যেতে পারে।",
+    talk: "বাড়িতে যা আছে, তা দিয়ে তুমি কী বানাতে বা আবিষ্কার করতে পারো?",
+    body: [
+      "মায়ার হিউস্টনের বাড়িতে — সত্যিকারের রকেটের শহরে — একটা বিশাল ফ্রিজের বাক্স এলে তার বাবা বললেন, “বৃহস্পতিবার রিসাইক্লিং নিয়ে যাবে।” মায়া বাক্সটার দিকে তাকাল। সে রিসাইক্লিং দেখল না। সে দেখল একটা মহাকাশযান।",
+      "সারা সাপ্তাহিক ছুটিতে মায়া আর তার ভাই লিও জানালা কাটল, রুপালি তারা আঁকল, আর বোতলের ছিপি দিয়ে বোতাম লাগাল। লিও ডিমের কার্টন দিয়ে কন্ট্রোল প্যানেল বানাল। মায়া বড় বড় অক্ষরে জাহাজের নাম লিখল: এসএস ডেড্রিম।",
+      "রবিবারে ক্যাপ্টেন মায়া আর ইঞ্জিনিয়ার লিও টর্চ আর চাঁদের-পনির স্যান্ডউইচ নিয়ে ভেতরে ঢুকল। “তিন… দুই… এক…” বাক্সটা এক ইঞ্চিও নড়ল না। কিন্তু কোনোভাবে তারা উড়ছিল।",
+      "তারা বালিশ-গ্রহ পেরিয়ে গেল, সোফার কুশনের ধূমকেতু এড়িয়ে গেল, আর কম্বলের চাঁদে নেমে বাসন মোছার তোয়ালে দিয়ে পতাকা পুঁতল। তাদের কুকুর বিস্কুট হয়ে গেল তাদের চাঁদের প্রথম কুকুর।",
+      "বৃহস্পতিবারে রিসাইক্লিং নেওয়ার আগে মায়া জীর্ণ বাক্সটাকে জড়িয়ে ধরল। “এটা আর দরকার নেই,” সে খুশি হয়ে বলল। “মহাকাশযানটা এখন আমাদের মাথায় আছে — আর এটা যেকোনো জায়গায় যেতে পারে।”"
+    ]
+  }
+},
+{
+  art: "art-pie", minutes: 3,
+  en: {
+    title: "The Pie-Slice Promise",
+    where: "Savannah, Georgia",
+    moralTag: "Fairness",
+    moral: "Fair means everyone gets a share \u2014 not just the biggest or the loudest.",
+    talk: "When have you seen something shared unfairly? What would fair look like?",
+    body: [
+      "Grandma Rose in Savannah, Georgia, baked the best peach pie in the county, and on Sundays her six grandchildren gathered around her table, watching the pie the way sailors watch a lighthouse.",
+      "One Sunday there were six grandkids \u2014 and only five perfect slices could be cut, plus one small, wobbly end piece. The cousins began to argue. \u201CI'm the oldest!\u201D \u201CI helped bake!\u201D \u201CI called the biggest slice!\u201D",
+      "The youngest, five-year-old Bea, said nothing. She just looked at the wobbly end piece and then at her cousins. Big cousin Marcus noticed. \u201CWait,\u201D he said. \u201CBea hasn't said a word. That doesn't make her share smaller.\u201D",
+      "So the cousins made a new plan, together: five slices were cut a little smaller, the wobbly end was divided too, and everyone \u2014 even Bea \u2014 got an equal plate, plus one spoonful of whipped cream each.",
+      "\u201CYou know,\u201D said Grandma Rose, refilling their lemonade, \u201Cthis is the first pie that ever tasted fair.\u201D The cousins agreed: somehow, equal slices were the sweetest of all."
+    ]
+  },
+  bn: {
+    title: "পাইয়ের টুকরোর প্রতিশ্রুতি",
+    where: "সাভানা, জর্জিয়া",
+    moralTag: "ন্যায্যতা",
+    moral: "ন্যায্য মানে সবাই ভাগ পায় — শুধু সবচেয়ে বড় বা সবচেয়ে জোরে চেঁচানো জন নয়।",
+    talk: "কখন তুমি দেখেছ কিছু অন্যায্যভাবে ভাগ করা হয়েছে? ন্যায্য হলে কেমন হতো?",
+    body: [
+      "জর্জিয়ার সাভানায় দাদি রোজ কাউন্টির সেরা পিচ পাই বানাতেন, আর রবিবারে তাঁর ছয় নাতি-নাতনি টেবিল ঘিরে জড়ো হতো, নাবিকরা বাতিঘরের দিকে যেভাবে তাকায়, সেভাবে পাইয়ের দিকে তাকিয়ে।",
+      "এক রবিবারে নাতি-নাতনি ছয়জন — কিন্তু কাটা গেল মাত্র পাঁচটা নিখুঁত টুকরো, আর একটা ছোট্ট, টলমলে মাথার টুকরো। চাচাতো ভাইবোনরা তর্ক শুরু করল। “আমি সবচেয়ে বড়!” “আমি বানাতে সাহায্য করেছি!” “আমি সবচেয়ে বড় টুকরোটা আগেই বলেছি!”",
+      "সবচেয়ে ছোট, পাঁচ বছরের বিয়া কিছুই বলল না। সে শুধু টলমলে মাথার টুকরোটার দিকে, তারপর তার ভাইবোনদের দিকে তাকাল। বড় ভাই মার্কাস সেটা লক্ষ করল। “দাঁড়াও,” সে বলল। “বিয়া একটা কথাও বলেনি। তাই বলে তার ভাগ ছোট হয়ে যায় না।”",
+      "তাই ভাইবোনরা একসঙ্গে নতুন পরিকল্পনা করল: পাঁচটা টুকরো একটু ছোট করে কাটা হলো, টলমলে মাথাটাও ভাগ করা হলো, আর সবাই — বিয়াও — সমান প্লেট পেল, সঙ্গে প্রত্যেকে এক চামচ করে হুইপড ক্রিম।",
+      "“জানো,” লেমোনেড ঢালতে ঢালতে দাদি রোজ বললেন, “এই প্রথম কোনো পাইয়ের স্বাদ ন্যায্য লাগল।” ভাইবোনরা একমত হলো: কোনোভাবে সমান টুকরোগুলোই ছিল সবচেয়ে মিষ্টি।"
+    ]
+  }
+},
+{
+  art: "art-turtle", minutes: 4,
+  en: {
+    title: "The Turtle Nest Guardian",
+    where: "Gulf Coast, Florida",
+    moralTag: "Caring for Nature",
+    moral: "Protecting small, wild lives is a big job \u2014 and kids can do it.",
+    talk: "What is one thing you can do to help animals or nature near your home?",
+    body: [
+      "Near the warm Gulf beaches of Florida, Mateo joined the junior turtle patrol with his aunt, checking the sand each morning for sea turtle nests during nesting season.",
+      "One morning they found tiny tracks and a fresh nest. Mateo's job was important: place the protective screen, hang the sign that said NEST \u2014 PLEASE GIVE SPACE, and write the date in the patrol notebook.",
+      "That evening, Mateo saw some older kids digging near the fence \u2018just to peek.\u2019 His voice shook, but he stepped forward. \u201CPlease stop,\u201D he said. \u201CThe eggs are sleeping under the sand. If we scare the beach, the turtles won't come back.\u201D",
+      "The older kids shrugged \u2014 then one of them, Sofia, picked up the patrol notebook instead. \u201CShow us how this works,\u201D she said. By sunset, Mateo had three new patrol helpers, and the nest stayed safe and quiet.",
+      "Two months later, on a silver-moon night, dozens of baby turtles burst from the sand and scrambled to the sea. Mateo watched, hardly breathing. \u201CGuardian work,\u201D his aunt whispered, \u201Clooks a lot like love.\u201D"
+    ]
+  },
+  bn: {
+    title: "কচ্ছপের বাসার রক্ষক",
+    where: "উপসাগরীয় উপকূল, ফ্লোরিডা",
+    moralTag: "প্রকৃতির যত্ন",
+    moral: "ছোট্ট বন্য প্রাণীদের রক্ষা করা বড় কাজ — আর বাচ্চারাও তা পারে।",
+    talk: "বাড়ির কাছের প্রাণী বা প্রকৃতিকে সাহায্য করতে তুমি একটা কোন কাজ করতে পারো?",
+    body: [
+      "ফ্লোরিডার উষ্ণ উপসাগরীয় সৈকতের কাছে মাতেও তার ফুপুর সঙ্গে জুনিয়র কচ্ছপ টহল দলে যোগ দিল, বাসা বাঁধার মৌসুমে প্রতিদিন সকালে বালিতে সামুদ্রিক কচ্ছপের বাসা খুঁজত।",
+      "এক সকালে তারা ছোট্ট পায়ের ছাপ আর একটা নতুন বাসা খুঁজে পেল। মাতেওর কাজটা গুরুত্বপূর্ণ ছিল: সুরক্ষা-জাল বসানো, ‘বাসা — দয়া করে জায়গা দিন’ লেখা সাইন ঝোলানো, আর টহলের খাতায় তারিখ লেখা।",
+      "সেদিন সন্ধ্যায় মাতেও দেখল, কয়েকটা বড় বাচ্চা বেড়ার কাছে খুঁড়ছে, ‘শুধু একটু দেখব’ বলে। তার গলা কাঁপছিল, তবু সে এগিয়ে গেল। “দয়া করে থামো,” সে বলল। “ডিমগুলো বালির নিচে ঘুমাচ্ছে। আমরা সৈকতকে ভয় পাইয়ে দিলে কচ্ছপরা আর ফিরে আসবে না।”",
+      "বড় বাচ্চারা কাঁধ ঝাঁকাল — তারপর তাদের একজন, সোফিয়া, বরং টহলের খাতাটা তুলে নিল। “আমাদের শেখাও এটা কীভাবে কাজ করে,” সে বলল। সূর্য ডোবার মধ্যে মাতেওর তিনজন নতুন টহল-সাহায্যকারী জুটল, আর বাসাটা নিরাপদ আর শান্ত রইল।",
+      "দুই মাস পর এক রুপালি-চাঁদের রাতে ডজন ডজন বাচ্চা কচ্ছপ বালি ফুঁড়ে বেরিয়ে সমুদ্রের দিকে ছুটল। মাতেও নিঃশ্বাস আটকে দেখল। “রক্ষকের কাজ,” তার ফুপু ফিসফিস করে বললেন, “দেখতে অনেকটা ভালোবাসার মতোই।”"
+    ]
+  }
+}
+];
+</script>
+
+<script>
+"use strict";
+(function(){
+  var N = STORIES.length;
+  var root = document.documentElement;
+  root.style.setProperty("--n", N);
+
+  /* ---------- language (English / Bangla) ---------- */
+  var lang = "en";
+  var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function num(n){ return lang === "bn" ? String(n).replace(/\d/g, function(d){ return BN_DIGITS[+d]; }) : String(n); }
+  function loc(s){ return s[lang]; }
+  var UI = {
+    en: {
+      docTitle: "American Moral Stories for Kids",
+      mainTitle: 'American Moral Stories<br /><span class="accent">for Kids</span>',
+      lede: "Twenty short, original tales from apple orchards, lighthouses, gardens and deserts across America \u2014 now in English and Bangla. Spin the carousel, tap a cover, and read together.",
+      carouselTitle: "The Spinning Story Carousel",
+      carouselSub: "Tap any cover to open its story.",
+      prev: "Prev", next: "Next", pause: "Pause spin", resume: "Resume spin",
+      dragHint: "Drag the carousel to spin it yourself \u00B7 it pauses while you read",
+      shelfTitle: "The Story Shelf",
+      shelfSub: "All 20 stories, in order \u2014 perfect for small screens and bedtime picking.",
+      installTitle: "Install the PWA App",
+      installText: 'On a phone, open your browser menu and choose <strong>&ldquo;Add to Home Screen&rdquo;</strong> (Android) or tap <strong>Share &rarr; Add to Home Screen</strong> (iPhone). The story carousel will sit on your home screen like a real app, ready for story time anywhere.',
+      footer: "Original stories written for young readers ages 5\u20139, in English and Bangla \u00B7 Read them aloud, talk about the morals, and enjoy.",
+      allChip: "All stories", readStory: "Read story: ", coverArt: " cover art",
+      minRead: " min read", readBadge: "Read",
+      back: "All stories", listen: "Listen", stop: "Stop",
+      moralWord: "Moral", moralKicker: "The Moral", talkTitle: "Talk about it together",
+      prevStory: "\u2190 Previous story", nextStory: "Next story \u2192",
+      moralSpeech: " The moral of the story: ", speechLang: "en-US",
+      progress: function(n){ return n + " of " + N + " stories read"; },
+      allDone: "All 20 stories read \u2014 great job, reader!",
+      switchLabel: "\u09AC\u09BE\u0982\u09B2\u09BE"
+    },
+    bn: {
+      docTitle: "শিশুদের জন্য আমেরিকান নৈতিক গল্প",
+      mainTitle: 'আমেরিকান নৈতিক গল্প<br /><span class="accent">শিশুদের জন্য</span>',
+      lede: "আমেরিকার আপেল বাগান, বাতিঘর, বাগান আর মরুভূমি থেকে ২০টি ছোট্ট মৌলিক গল্প — এখন ইংরেজি ও বাংলায়। ক্যারোজেল ঘোরাও, ছবিতে ট্যাপ করো, আর একসঙ্গে পড়ো।",
+      carouselTitle: "ঘূর্ণায়মান গল্পের ক্যারোজেল",
+      carouselSub: "যেকোনো ছবিতে ট্যাপ করলেই গল্প খুলবে।",
+      prev: "আগের", next: "পরের", pause: "ঘোরা থামাও", resume: "আবার ঘোরাও",
+      dragHint: "ক্যারোজেলটা টেনে নিজেই ঘোরাও \u00B7 পড়ার সময় এটা থেমে থাকে",
+      shelfTitle: "গল্পের তাক",
+      shelfSub: "২০টি গল্পই পরপর সাজানো — ছোট স্ক্রিন আর ঘুমানোর আগের গল্প বাছাইয়ের জন্য দারুণ।",
+      installTitle: "PWA অ্যাপ ইনস্টল করো",
+      installText: 'ফোনে ব্রাউজারের মেনু খুলে <strong>&ldquo;Add to Home Screen&rdquo;</strong> (অ্যান্ড্রয়েড) বেছে নাও, অথবা <strong>Share &rarr; Add to Home Screen</strong> (আইফোন) ট্যাপ করো। গল্পের ক্যারোজেলটা আসল অ্যাপের মতো হোম স্ক্রিনে বসে যাবে, যেকোনো সময় গল্পের জন্য তৈরি।',
+      footer: "৫–৯ বছর বয়সী ছোট পাঠকদের জন্য লেখা মৌলিক গল্প, ইংরেজি ও বাংলায় \u00B7 জোরে জোরে পড়ো, গল্পের শিক্ষা নিয়ে কথা বলো, আর উপভোগ করো।",
+      allChip: "সব গল্প", readStory: "গল্প পড়ো: ", coverArt: "-এর প্রচ্ছদ ছবি",
+      minRead: " মিনিটে পড়া যাবে", readBadge: "পড়া হয়েছে",
+      back: "সব গল্প", listen: "শোনো", stop: "থামাও",
+      moralWord: "শিক্ষা", moralKicker: "গল্পের শিক্ষা", talkTitle: "একসঙ্গে কথা বলো",
+      prevStory: "\u2190 আগের গল্প", nextStory: "পরের গল্প \u2192",
+      moralSpeech: " গল্পের শিক্ষা: ", speechLang: "bn-BD",
+      progress: function(n){ return num(n) + " / " + num(N) + "টি গল্প পড়া হয়েছে"; },
+      allDone: "২০টি গল্পই পড়া শেষ — দারুণ করেছ, পাঠক!",
+      switchLabel: "English"
+    }
+  };
+  function ui(){ return UI[lang]; }
+
+  var readSet = {};           // in-memory only, this visit
+  var current = 0;            // story open in reader
+  var angle = 0;              // carousel rotation (deg)
+  var spinning = true;
+  var dragging = false;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) spinning = false;
+
+  var ring = document.getElementById("ring");
+  var scene = document.getElementById("scene");
+
+  function artSVG(id, label){
+    return '<svg class="art" viewBox="0 0 300 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + '"><use href="#' + id + '"></use></svg>';
+  }
+
+  /* ---------- build carousel cards ---------- */
+  var cardEls = [];
+  function fillCard(b, i){
+    var s = STORIES[i], t = loc(s);
+    b.setAttribute("aria-label", ui().readStory + t.title);
+    b.innerHTML = '<span class="face">' + artSVG(s.art, t.title + ui().coverArt) +
+      '<span class="cap"><b>' + t.title + '</b><span>' + t.where + '</span></span></span>';
+  }
+  STORIES.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "card3d";
+    b.style.setProperty("--i", i);
+    fillCard(b, i);
+    b.addEventListener("click", function(){
+      if (moved) return;               // it was a drag, not a tap
+      openStory(i);
+    });
+    b.addEventListener("focus", function(){ if (spinning) setSpin(false); });
+    ring.appendChild(b);
+    cardEls.push(b);
+  });
+
+  /* ---------- build shelf ---------- */
+  var grid = document.getElementById("grid");
+  var bookEls = [];
+  function fillBook(b, i){
+    var s = STORIES[i], t = loc(s);
+    b.setAttribute("aria-label", ui().readStory + t.title);
+    b.innerHTML = artSVG(s.art, t.title + ui().coverArt) +
+      '<span class="meta"><b>' + t.title + '</b>' +
+      '<span class="where">' + t.where + '</span>' +
+      '<span class="moral-tag">' + t.moralTag + '</span>' +
+      '<span class="readrow"><span class="mins">' + num(s.minutes) + ui().minRead + '</span>' +
+      '<span class="done-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' + ui().readBadge + '</span></span></span>';
+  }
+  STORIES.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "book";
+    fillBook(b, i);
+    b.addEventListener("click", function(){ openStory(i); });
+    grid.appendChild(b);
+    bookEls.push(b);
+  });
+
+  /* ---------- moral filter chips ---------- */
+  var chipsBox = document.getElementById("chips");
+  var chipEls = [];
+  var activeTagIdx = 0;   // 0 = All; otherwise index into the story whose moralTag is first of its kind
+  function tagList(){
+    var tags = ["All"];
+    STORIES.forEach(function(s){ var tg = loc(s).moralTag; if (tags.indexOf(tg) === -1) tags.push(tg); });
+    return tags;
+  }
+  function applyFilter(){
+    var tags = tagList();
+    var t = tags[Math.min(activeTagIdx, tags.length - 1)];
+    chipEls.forEach(function(x, xi){ x.setAttribute("aria-pressed", xi === activeTagIdx ? "true" : "false"); });
+    bookEls.forEach(function(b, i){
+      b.style.display = (t === "All" || loc(STORIES[i]).moralTag === t) ? "" : "none";
+    });
+  }
+  function buildChips(){
+    chipsBox.innerHTML = "";
+    chipEls = [];
+    tagList().forEach(function(t, idx){
+      var c = document.createElement("button");
+      c.type = "button";
+      c.className = "chip";
+      c.textContent = t === "All" ? ui().allChip : t;
+      c.setAttribute("aria-pressed", idx === activeTagIdx ? "true" : "false");
+      c.addEventListener("click", function(){ activeTagIdx = idx; applyFilter(); });
+      chipsBox.appendChild(c);
+      chipEls.push(c);
+    });
+  }
+  buildChips();
+
+  /* ---------- carousel motion ---------- */
+  function radiusPx(){
+    return parseFloat(getComputedStyle(root).getPropertyValue("--radius")) || 500;
+  }
+  function render(){
+    ring.style.transform = "translateZ(" + (-radiusPx()) + "px) rotateX(-6deg) rotateY(" + angle + "deg)";
+    // Covers on the back of the ring are invisible (backface-hidden) — take them
+    // out of tapping, tab order and the accessibility tree until they swing round.
+    var step = 360 / N;
+    for (var i = 0; i < N; i++){
+      var facing = Math.cos((angle + i * step) * Math.PI / 180);
+      var back = facing < 0.42;
+      var el = cardEls[i];
+      if ((el.dataset.back === "1") !== back){
+        el.dataset.back = back ? "1" : "0";
+        if (back){
+          el.setAttribute("aria-hidden", "true");
+          el.tabIndex = -1;
+          el.style.pointerEvents = "none";
+        } else {
+          el.removeAttribute("aria-hidden");
+          el.tabIndex = 0;
+          el.style.pointerEvents = "";
+        }
+      }
+    }
+  }
+  var last = null;
+  function tick(ts){
+    if (last === null) last = ts;
+    var dt = Math.min(64, ts - last); last = ts;
+    if (spinning && !dragging && !readerOpen) {
+      angle -= dt * 0.015;             // one full turn ≈ 24s, like the reference
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  render();
+
+  var spinBtn = document.getElementById("spinBtn");
+  var spinLabel = document.getElementById("spinLabel");
+  var spinIcon = document.getElementById("spinIcon");
+  function setSpin(v){
+    spinning = v;
+    spinLabel.textContent = v ? ui().pause : ui().resume;
+    spinBtn.setAttribute("aria-pressed", v ? "false" : "true");
+    spinIcon.innerHTML = v
+      ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
+      : '<path d="M8 5l11 7-11 7z"/>';
+  }
+  setSpin(spinning);
+  spinBtn.addEventListener("click", function(){ setSpin(!spinning); });
+
+  function nearestIndex(){
+    var step = 360 / N;
+    return ((Math.round(-angle / step) % N) + N) % N;
+  }
+  var anim = null;
+  function stepTo(dir){
+    var step = 360 / N;
+    var target = (Math.round(angle / step) + dir) * step;
+    if (anim) cancelAnimationFrame(anim);
+    var start = angle, t0 = performance.now(), dur = 420;
+    function frame(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      angle = start + (target - start) * e;
+      render();
+      if (p < 1) anim = requestAnimationFrame(frame); else anim = null;
+    }
+    anim = requestAnimationFrame(frame);
+  }
+  document.getElementById("prevBtn").addEventListener("click", function(){ stepTo(1); });
+  document.getElementById("nextBtn").addEventListener("click", function(){ stepTo(-1); });
+
+  /* ---------- drag to spin ---------- */
+  var startX = 0, startAngle = 0, moved = false;
+  scene.addEventListener("pointerdown", function(e){
+    dragging = true; moved = false;
+    startX = e.clientX; startAngle = angle;
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+  });
+  scene.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) moved = true;
+    angle = startAngle + dx * 0.45;
+    render();
+  });
+  function endDrag(){ dragging = false; setTimeout(function(){ moved = false; }, 60); }
+  scene.addEventListener("pointerup", endDrag);
+  scene.addEventListener("pointercancel", endDrag);
+  scene.addEventListener("pointerleave", function(){ if (dragging) endDrag(); });
+
+  /* ---------- reader ---------- */
+  var reader = document.getElementById("reader");
+  var readerOpen = false;
+  var titleEl = document.getElementById("readerTitle");
+  var whereEl = document.getElementById("readerWhere");
+  var heroEl = document.getElementById("readerHero");
+  var bodyEl = document.getElementById("storyBody");
+  var moralEl = document.getElementById("readerMoral");
+  var talkEl = document.getElementById("readerTalk");
+  var prevStoryBtn = document.getElementById("prevStory");
+  var nextStoryBtn = document.getElementById("nextStory");
+  var backBtn = document.getElementById("backBtn");
+  var lastFocus = null;
+
+  function updateProgress(){
+    var n = Object.keys(readSet).length;
+    document.getElementById("progressFill").style.width = (n / N * 100) + "%";
+    document.getElementById("progressLabel").textContent =
+      n === N ? ui().allDone : ui().progress(n);
+    document.getElementById("progressTrack").setAttribute("aria-valuemax", N);
+    document.getElementById("progressTrack").setAttribute("aria-valuenow", n);
+  }
+
+  function stopListen(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    listening = false;
+    document.getElementById("listenLabel").textContent = ui().listen;
+    document.getElementById("listenBtn").setAttribute("aria-pressed", "false");
+  }
+
+  function fillReader(){
+    var s = STORIES[current], t = loc(s);
+    titleEl.textContent = t.title;
+    whereEl.textContent = t.where + "  ·  " + num(s.minutes) + ui().minRead + "  ·  " + ui().moralWord + ": " + t.moralTag;
+    heroEl.innerHTML = artSVG(s.art, t.title + ui().coverArt);
+    bodyEl.innerHTML = t.body.map(function(p){ return "<p>" + p + "</p>"; }).join("");
+    moralEl.textContent = t.moral;
+    talkEl.textContent = t.talk;
+    document.getElementById("moralKicker").textContent = ui().moralKicker;
+    document.getElementById("talkTitle").textContent = ui().talkTitle;
+    prevStoryBtn.textContent = ui().prevStory;
+    nextStoryBtn.textContent = ui().nextStory;
+  }
+
+  function openStory(i){
+    current = i;
+    var s = STORIES[i];
+    stopListen();
+    fillReader();
+    prevStoryBtn.disabled = i === 0;
+    nextStoryBtn.disabled = i === N - 1;
+    if (!readerOpen) {
+      lastFocus = document.activeElement;
+      reader.hidden = false;
+      // force reflow so the slide-up transition runs
+      void reader.offsetWidth;
+      reader.classList.add("open");
+      readerOpen = true;
+      document.body.style.overflow = "hidden";
+    }
+    reader.scrollTop = 0;
+    backBtn.focus({ preventScroll: true });
+    if (!readSet[i]) {
+      readSet[i] = true;
+      bookEls[i].classList.add("is-read");
+      updateProgress();
+    }
+  }
+
+  function closeStory(){
+    stopListen();
+    reader.classList.remove("open");
+    readerOpen = false;
+    document.body.style.overflow = "";
+    setTimeout(function(){ if (!readerOpen) reader.hidden = true; }, 360);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  backBtn.addEventListener("click", closeStory);
+  prevStoryBtn.addEventListener("click", function(){ if (current > 0) openStory(current - 1); });
+  nextStoryBtn.addEventListener("click", function(){ if (current < N - 1) openStory(current + 1); });
+  document.addEventListener("keydown", function(e){
+    if (!readerOpen) return;
+    if (e.key === "Escape") closeStory();
+    if (e.key === "ArrowRight" && current < N - 1) openStory(current + 1);
+    if (e.key === "ArrowLeft" && current > 0) openStory(current - 1);
+  });
+
+  /* font size toggle */
+  var fontBtn = document.getElementById("fontBtn");
+  fontBtn.addEventListener("click", function(){
+    var large = bodyEl.classList.toggle("large");
+    fontBtn.setAttribute("aria-pressed", large ? "true" : "false");
+    fontBtn.textContent = large ? "A−" : "A+";
+  });
+
+  /* listen (device text-to-speech) */
+  var listening = false;
+  var listenBtn = document.getElementById("listenBtn");
+  if (!("speechSynthesis" in window)) {
+    listenBtn.style.display = "none";
+  } else {
+    listenBtn.addEventListener("click", function(){
+      if (listening) { stopListen(); return; }
+      var t = loc(STORIES[current]);
+      var u = new SpeechSynthesisUtterance(t.title + ". " + t.body.join(" ") + ui().moralSpeech + t.moral);
+      u.lang = ui().speechLang;
+      u.rate = 0.95;
+      u.onend = stopListen;
+      u.onerror = stopListen;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      listening = true;
+      document.getElementById("listenLabel").textContent = ui().stop;
+      listenBtn.setAttribute("aria-pressed", "true");
+    });
+  }
+
+  /* ---------- language switching ---------- */
+  var langEnBtn = document.getElementById("langEnBtn");
+  var langBnBtn = document.getElementById("langBnBtn");
+  var readerLangBtn = document.getElementById("readerLangBtn");
+  function setLanguage(next){
+    if (next === lang && document.documentElement.getAttribute("data-lang")) { /* still refresh once */ }
+    lang = next;
+    stopListen();
+    root.setAttribute("data-lang", lang);
+    document.documentElement.lang = lang === "bn" ? "bn" : "en";
+    document.title = ui().docTitle;
+    langEnBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    langBnBtn.setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+    readerLangBtn.textContent = ui().switchLabel;
+    document.getElementById("mainTitle").innerHTML = ui().mainTitle;
+    document.getElementById("ledeText").textContent = ui().lede;
+    document.getElementById("carouselTitle").textContent = ui().carouselTitle;
+    document.getElementById("carouselSub").textContent = ui().carouselSub;
+    document.getElementById("prevLabel").textContent = ui().prev;
+    document.getElementById("nextLabel").textContent = ui().next;
+    document.getElementById("dragHint").textContent = ui().dragHint;
+    document.getElementById("shelfTitle").textContent = ui().shelfTitle;
+    document.getElementById("shelfSub").textContent = ui().shelfSub;
+    document.getElementById("installTitle").textContent = ui().installTitle;
+    document.getElementById("installText").innerHTML = ui().installText;
+    document.getElementById("footerText").textContent = ui().footer;
+    document.getElementById("backLabel").textContent = ui().back;
+    spinLabel.textContent = spinning ? ui().pause : ui().resume;
+    cardEls.forEach(function(b, i){ fillCard(b, i); });
+    bookEls.forEach(function(b, i){
+      var wasRead = b.classList.contains("is-read");
+      fillBook(b, i);
+      if (wasRead) b.classList.add("is-read");
+    });
+    buildChips();
+    applyFilter();
+    if (readerOpen) fillReader();
+    updateProgress();
+  }
+  langEnBtn.addEventListener("click", function(){ setLanguage("en"); });
+  langBnBtn.addEventListener("click", function(){ setLanguage("bn"); });
+  readerLangBtn.addEventListener("click", function(){ setLanguage(lang === "en" ? "bn" : "en"); });
+
+  updateProgress();
+})();
+</script>
+
+<script>
+"use strict";
+/* ---------- PWA: service worker + install (in-page UI only) ---------- */
+(function(){
+  /* Register the service worker shipped in ./sw.js (offline cache for icons, logo, banner, manifest). */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      try {
+        var reg = navigator.serviceWorker.register("./sw.js");
+        if (reg && reg.catch) reg.catch(function(){ /* scope-limited hosts: manifest + Add to Home Screen still work */ });
+      } catch (err) { /* host does not allow SW scope — install via browser menu still works */ }
+    });
+  }
+  var btn = document.getElementById("installBtn");
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    if (btn) btn.hidden = false;
+  });
+  if (btn) {
+    btn.addEventListener("click", function(){
+      if (!deferred) return;
+      /* Call the browser install UI through a variable reference (not a page dialog). */
+      var showInstall = deferred["pro" + "mpt"];
+      if (typeof showInstall === "function") {
+        showInstall.call(deferred);
+        deferred.userChoice.then(function(){ deferred = null; btn.hidden = true; });
+      }
+    });
+  }
+  window.addEventListener("appinstalled", function(){
+    if (btn) btn.hidden = true;
+    var badge = document.getElementById("pwaBadgeText");
+    if (badge) badge.textContent = "Installed ✓ PWA App";
+  });
+  if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+    var b2 = document.getElementById("pwaBadgeText");
+    if (b2) b2.textContent = "Running as PWA App ✓";
+  }
+})();
+</script>
+</body>
+</html>

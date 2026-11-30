@@ -1,5 +1,5 @@
 /* American Moral Stories for Kids — Service Worker (PWA offline cache) */
-var CACHE = "moral-stories-v1";
+var CACHE = "moral-stories-v2";
 var CORE = [
   "./",
   "index.html",
@@ -9,7 +9,14 @@ var CORE = [
   "icons/icon-512.svg",
   "icons/icon-maskable-512.svg",
   "icons/apple-touch-icon.svg",
-  "logo.svg"
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
+  "logo.svg",
+  "logo/logo.svg",
+  "logo/logo.png",
+  "banner/banner.jpg",
+  "banner/banner-1200.jpg"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
